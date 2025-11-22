@@ -21,4 +21,5 @@ namespace UI.ViewComponents
             return View("RelatedProducts", model);
         }
     }
+
 }
