@@ -1,0 +1,58 @@
+﻿@model CoreLayer.ViewModels.Account.AccountInformationViewModel
+@{
+	ViewData["Title"] = "جزئیات حساب";
+	ViewData["selected"] = "Information";
+}
+@section Header {
+    @await Component.InvokeAsync("Header", new { showBreadcrumb = true, pageName = "پنل کاربری" })
+}
+
+@section Footer {
+    @await Component.InvokeAsync("Footer")
+}
+
+<div class="filter-item text-content w-full p-7 border  rounded-xl active">
+    <form method="post">
+        <input type="hidden" asp-for="UserName" />
+        <div class="tab_btn flex items-center justify-between w-full pb-1.5 border-b border-line">
+            <strong class="heading6">اطلاعات</strong>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4 gap-y-5 mt-5">
+            <div class="first-name">
+                <label for="firstName" class="caption1 capitalize">نام <span class="text-red-300">*</span></label>
+                <input class="border border-gray-100 mt-2 px-4 py-3 w-full rounded-lg" asp-for="@Model.Name" type="text"  placeholder="نام">
+                <span asp-validation-for="@Model.Name" class="text-red-300"></span>
+            </div>
+            <div class="last-name">
+                <label for="lastName" class="caption1 capitalize">نام خانوادگی <span class="text-red-300">*</span></label>
+                <input class="border border-gray-100 mt-2 px-4 py-3 w-full rounded-lg" asp-for="@Model.Family" type="text" placeholder="نام خانوادگی">
+                <span asp-validation-for="@Model.Family" class="text-red-300"></span>
+            </div>
+            <div class="phone-number">
+                <label for="phoneNumber" class="caption1 capitalize">شماره تماس <span class="text-red-300">*</span></label>
+                <input class="border border-gray-100 mt-2 px-4 py-3 w-full rounded-lg" asp-for="@Model.Mobile" type="text" placeholder="شماره تماس">
+                <span asp-validation-for="@Model.Mobile" class="text-red-300"></span>
+            </div>
+        </div>
+        <div class="block-button lg:mt-10 mt-6">
+            <button type="submit" class="button-main">ذخیره تغییرات</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts
+            {
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+    <script>
+        $('#Mobile').keypress(function (e) {
+
+            var charCode = (e.which) ? e.which : event.keyCode
+
+            if (String.fromCharCode(charCode).match(/[^0-9]/g))
+
+                return false;
+        });
+    </script>
+}

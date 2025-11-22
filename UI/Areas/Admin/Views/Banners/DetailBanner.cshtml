@@ -1,0 +1,149 @@
+﻿@model DataLayer.Entities.Banners.Banner
+@using CoreLayer.Utilities
+@{
+    ViewData["Title"] = "جزییات بنر";
+    ViewData["selected"] = "Banners_Index";
+}
+
+<form method="post" id="Active" action="/Admin/Banners/Active/@Model.Id"></form>
+<form method="post" id="Deactive" action="/Admin/Banners/Deactive/@Model.Id"></form>
+<form method="post" id="Delete" action="/Admin/Banners/Delete/@Model.Id"></form>
+
+<section class="users-view">
+    <div class="row">
+        <div class="col-12 col-sm-12 px-0 d-flex justify-content-end align-items-center px-1 mb-2">
+            @if (Model.Active)
+            {
+                <a onclick="DeactiveConfirm(this)" class="btn btn-sm btn-danger mr-25 border text-white">غیرفعالسازی <i class="bx bx-block"></i></a>
+            }
+            else
+            {
+                <a onclick="ActiveConfirm(this)" class="btn btn-sm btn-success mr-25 border text-white">فعالسازی <i class="bx bx-check-square"></i></a>
+            }
+            <a onclick="DeleteConfirm(this)" class="btn btn-sm btn-light-danger text-white mr-25">حذف فیزیکی <i class="bx bxs-trash-alt"></i></a>
+            <a href="/Admin/Banners/Edit/@Model.Id" class="btn btn-sm btn-warning  mr-25">ویرایش <i class="bx bx-edit"></i></a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-content">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 col-md-6">
+                        <table class="table table-borderless line-height-2">
+                            <tbody>
+                                <tr>
+                                    <td>تصویر بنر:</td>
+                                    <td>
+                                        <div class="avatar bg-rgba-primary p-25 mr-2 ml-0">
+                                            <img id="Selected-Image" class="img-fluid" src="@FilePath.BannerImagePath@Model.ImageName" height="70" width="70">
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>آلت تصویر:</td>
+                                    <td>@Model.ImageAlt</td>
+                                </tr>
+
+                                <tr>
+                                    <td>لینک:</td>
+                                    <td>@Model.Link</td>
+                                </tr>
+
+                                <tr>
+                                    <td>متن:</td>
+                                    <td>@Model.Text</td>
+                                </tr>
+
+                                <tr>
+                                    <td>فعال:</td>
+                                    <td>
+                                        @if (Model.Active)
+                                        {
+                                            <i class='bx bx-checkbox-checked text-success'></i>
+                                        }
+                                        else
+                                        {
+                                            <i class='bx bxs-x-square text-danger'></i>
+                                        }
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>تاریخ ایجاد:</td>
+                                    <td>@Model.CreatedDate.ToShamsi()</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts{
+    <script>
+        function DeleteConfirm(event) {
+            Swal.fire({
+                title: 'آیااطمینان دارید؟',
+                text: 'درصورت حذف امکان بازگشت این آیتم وجود ندارد',
+                icon: "info",
+                showCancelButton: true,
+                cancelButtonText: 'خیر',
+                canceButtonClass: 'btn btn-danger',
+                showConfirButton: true,
+                confirmButtonText: 'بله',
+                confirmButtonClass: 'btn btn-success'
+            }).then((result) => {
+                if (result.value) {
+                    $("#Delete").submit();
+                }
+            });
+
+            return false;
+        }
+
+
+        function ActiveConfirm(event) {
+            Swal.fire({
+                title: 'آیااطمینان دارید؟',
+                text: 'فعالسازی بنر',
+                icon: "info",
+                showCancelButton: true,
+                cancelButtonText: 'خیر',
+                canceButtonClass: 'btn btn-danger',
+                showConfirButton: true,
+                confirmButtonText: 'بله',
+                confirmButtonClass: 'btn btn-success'
+            }).then((result) => {
+                if (result.value) {
+                    $("#Active").submit();
+                }
+            });
+
+            return false;
+        }
+
+        function DeactiveConfirm(event) {
+            Swal.fire({
+                title: 'آیااطمینان دارید؟',
+                text: 'غیرفعالسازی بنر',
+                icon: "info",
+                showCancelButton: true,
+                cancelButtonText: 'خیر',
+                canceButtonClass: 'btn btn-danger',
+                showConfirButton: true,
+                confirmButtonText: 'بله',
+                confirmButtonClass: 'btn btn-success'
+            }).then((result) => {
+                if (result.value) {
+                    $("#Deactive").submit();
+                }
+            });
+
+            return false;
+        }
+    </script>
+}

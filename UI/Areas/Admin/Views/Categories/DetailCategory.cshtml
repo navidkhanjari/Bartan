@@ -1,0 +1,142 @@
+﻿@model DataLayer.Entities.Categories.Category
+@using CoreLayer.Utilities
+@{
+    ViewData["Title"] = "جزییات دسته بندی";
+    ViewData["selected"] = "Categories_Index";
+}
+
+<form method="post" id="Remove" action="/Admin/Categories/Remove/@Model.Id"></form>
+<form method="post" id="Restore" action="/Admin/Categories/Restore/@Model.Id"></form>
+<form method="post" id="Delete" action="/Admin/Categories/Delete/@Model.Id"></form>
+
+<section class="users-view">
+    <div class="row">
+        <div class="col-12 col-sm-7">
+            <div class="media mb-2">
+                <a href="/Admin/SubCategories/@Model.Id" class="btn btn-sm btn-info   mr-25">زیر دسته ها <i class="bx bx-list-ul"></i></a>
+                <a href="/Admin/SubCategories/Add/@Model.Id" class="btn btn-sm btn-success  mr-25">افزودن زیر دسته <i class="bx bx-list-plus"></i></a>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-5 px-0 d-flex justify-content-end align-items-center px-1 mb-2">
+            @if (Model.Removed)
+            {
+                <a onclick="RestoreConfirm(this)" class="btn btn-sm btn-primary text-white mr-25">بازیابی <i class="bx bx-undo"></i></a>
+                <a onclick="DeleteConfirm(this)" class="btn btn-sm btn-light-danger text-white mr-25">حذف فیزیکی <i class="bx bxs-trash-alt"></i></a>
+            }
+            else
+            {
+                <a onclick="RemoveConfirm(this)" class="btn btn-sm btn-light-danger text-white  mr-25">حذف منطقی <i class="bx bx-trash-alt"></i></a>
+            }
+
+            <a href="/Admin/Categories/Edit/@Model.Id" class="btn btn-sm btn-warning  mr-25">ویرایش <i class="bx bx-edit"></i></a>
+        </div>
+
+    </div>
+
+    <div class="card">
+        <div class="card-content">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 col-md-12">
+                        <table class="table table-borderless line-height-2">
+                            <tbody>
+
+                                <tr>
+                                    <td>نام:</td>
+                                    <td>@Model.Name</td>
+                                </tr>
+
+                                <tr>
+                                    <td>MetaTitle:</td>
+                                    <td>@Model.MetaTitle</td>
+                                </tr>
+
+                                <tr>
+                                    <td>MetaDescription:</td>
+                                    <td>@Model.MetaDescription</td>
+                                </tr>
+
+                                <tr>
+                                    <td>MetaKeyWords:</td>
+                                    <td>@Model.MetaKeyWords</td>
+                                </tr>
+
+                                <tr>
+                                    <td>تاریخ ایجاد:</td>
+                                    <td>@Model.CreatedDate.ToShamsi()</td>
+                                </tr>
+                 
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts{
+    <script>
+        function DeleteConfirm(event) {
+            Swal.fire({
+                title: 'آیااطمینان دارید؟',
+                text: 'درصورت حذف امکان بازگشت این آیتم وجود ندارد',
+                icon: "info",
+                showCancelButton: true,
+                cancelButtonText: 'خیر',
+                canceButtonClass: 'btn btn-danger',
+                showConfirButton: true,
+                confirmButtonText: 'بله',
+                confirmButtonClass: 'btn btn-success'
+            }).then((result) => {
+                if (result.value) {
+                    $("#Delete").submit();
+                }
+            });
+
+            return false;
+        }
+
+        function RemoveConfirm(event) {
+            Swal.fire({
+                title: 'آیااطمینان دارید؟',
+                text: 'درصورت حذف این آیتم به سطل زباله انتقال میابد',
+                icon: "info",
+                showCancelButton: true,
+                cancelButtonText: 'خیر',
+                canceButtonClass: 'btn btn-danger',
+                showConfirButton: true,
+                confirmButtonText: 'بله',
+                confirmButtonClass: 'btn btn-success'
+            }).then((result) => {
+                if (result.value) {
+                    $("#Remove").submit();
+                }
+            });
+
+            return false;
+        }
+
+        function RestoreConfirm(event) {
+            Swal.fire({
+                title: 'آیااطمینان دارید؟',
+                text: 'بازیابی دسته',
+                icon: "info",
+                showCancelButton: true,
+                cancelButtonText: 'خیر',
+                canceButtonClass: 'btn btn-danger',
+                showConfirButton: true,
+                confirmButtonText: 'بله',
+                confirmButtonClass: 'btn btn-success'
+            }).then((result) => {
+                if (result.value) {
+                    $("#Restore").submit();
+                }
+            });
+
+            return false;
+        }
+
+    </script>
+}

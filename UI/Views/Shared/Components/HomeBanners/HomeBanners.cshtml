@@ -1,0 +1,23 @@
+﻿@using CoreLayer.Utilities
+@using DataLayer.Entities.Banners
+@model List<Banner>
+
+@if (Model.Any())
+{
+    <div class="banner-block style-one grid sm:grid-cols-2 gap-5 md:pt-20 pt-10">
+
+        @foreach (var item in Model)
+        {
+            <a href="@item.Link" class="banner-item relative block overflow-hidden duration-500">
+                <div class="banner-img">
+                    <img src="@FilePath.BannerImagePath@item.ImageName" class="duration-1000" alt="@item.ImageAlt" />
+                </div>
+                <div class="banner-content absolute top-0 left-0 w-full h-full flex flex-col items-center justify-center">
+                    <div class="heading2 text-white">@item.Text</div>
+                    <div class="text-button text-white relative inline-block pb-1 border-b-2 border-white duration-500 mt-2">مشاهده</div>
+                </div>
+            </a>
+        }
+    </div>
+}
+

@@ -1,0 +1,266 @@
+﻿@model List<CoreLayer.ViewModels.Orders.BasketForShowViewModel>
+@inject CoreLayer.Services.Orders.IOrderService IOrderService;
+@inject CoreLayer.Utilities.Cookie.ICookieHelper ICookieHelper;
+@using CoreLayer.Utilities;
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "سبد خرید";
+}
+@section Header {
+    <cache expires-after="TimeSpan.FromHours(8)">
+        @await Component.InvokeAsync("Header")
+    </cache>
+}
+
+<section class="bg-half bg-light d-table w-100">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-12 text-center">
+                <div class="page-next-level">
+                    <h4 class="title"> @ViewData["Title"]</h4>
+                    <div class="page-next">
+                        <nav aria-label="breadcrumb" class="d-inline-block">
+                            <ul class="breadcrumb bg-white rounded shadow mb-0">
+                                <li class="breadcrumb-item"><a href="\">ناک</a></li>
+                                <li class="breadcrumb-item"><a href="\products">فروشگاه </a></li>
+                                <li class="breadcrumb-item active" aria-current="page">@ViewData["Title"]</li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                @if (Model != null && Model.Count > 0)
+                {
+                    <div class="table-responsive bg-white shadow">
+                        <table class="table table-center table-padding mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="border-bottom py-3" style="min-width: 300px;">محصول </th>
+                                    <th class="border-bottom text-center py-3" style="min-width: 160px;">قیمت </th>
+                                    <th class="border-bottom text-center py-3" style="min-width: 200px;">تعداد </th>
+                                    <th class="border-bottom text-center py-3" style="min-width: 160px;">مجموع </th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @foreach (var Item in Model)
+                                {
+                                    <form id="minus-form" type="hidden" action="/Decrease" method="post">
+                                        <input name="OrderId" value="@Model[0].OrderId" type="hidden" />
+                                        <input id="minus-orderDetailtId" name="OrderDetailId" value="" type="hidden" />
+                                    </form>
+
+                                    <form id="plus-form" type="hidden" action="/Increase" method="post">
+                                        <input name="OrderId" value="@Model[0].OrderId" type="hidden" />
+                                        <input id="plus-orderDetailtId" name="OrderDetailId" value="" type="hidden" />
+                                    </form>
+
+                                    <tr class="shop-list">
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <img src="@FilePath.ProductImagePath@Item.ImageName" class="img-fluid avatar avatar-small rounded shadow" style="height:auto;" alt="@Item.ItemName">
+                                                <h6 class="mb-0 ms-3">@Item.ItemName</h6>
+                                            </div>
+                                        </td>
+
+                                        <td class="text-center">@Item.ItemPrice.ToString("#,0") تومان</td>
+                                        <td class="text-center qty-icons">
+                                            <button id="minus" onclick="minus(@Item.Id)" class="btn btn-icon btn-soft-primary minus">-</button>
+                                            <input min="1" name="quantity" value="@Item.ItemCount" type="number" class="btn btn-icon btn-soft-primary qty-btn quantity">
+                                            <button id="plus" onclick="plus(@Item.Id)" class="btn btn-icon btn-soft-primary plus">+</button>
+                                        </td>
+                                        <td class="text-center fw-bold">@Item.SumPrice.ToString("#,0") تومان</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="section-title text-center mb-4 pb-2">
+                        <img class="w-full inline-block" src="/site/Images/basket/empty-cart.svg" width="200" height="150" alt="empty-cart" style="object-fit: contain;">
+                        <h4 class="mb-4">سبد خرید شما خالی است!</h4>
+                        <p class="para-desc mx-auto text-muted">می‌ توانید برای مشاهده محصولات بیشتر به <a href="/products"> فروشگاه</a> بروید</p>
+                    </div>
+                }
+            </div>
+        </div>
+        @if (Model != null && Model.Count > 0)
+        {
+            <div class="row">
+                <div class="col-lg-8 col-md-6 mt-4 pt-2">
+                    <a href="/products" class="btn btn-primary">خرید بیشتر </a>
+                    <a href="/basket" class="btn btn-soft-primary ms-2">بروزرسانی سبد خرید</a>
+                </div>
+                <div class="col-lg-4 col-md-6 ms-auto mt-4 pt-2">
+                    <div class="table-responsive bg-white rounded shadow">
+                        <table class="table table-center table-padding mb-0">
+                            <tbody>
+                                <tr>
+                                    <td class="h6">مجموع سفارش </td>
+                                    @{
+                                        @if (User.Identity.IsAuthenticated)
+                                        {
+                                            int OrderSum = IOrderService.GetOrderSumForShowSync(Model[0].OrderId);
+
+                                            <td class="text-center fw-bold">@OrderSum.ToString("#,0") تومان</td>
+                                        }
+                                        else
+                                        {
+                                            int OrderSum = ICookieHelper.GetOrderSumForShow();
+
+                                            <td id="sum-price" class="text-center fw-bold">@OrderSum.ToString("#,0") تومان</td>
+                                        }
+                                    }
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <div class="mt-4 pt-2 text-end">
+                            <a href="/checkouts" class="btn btn-primary">ادامه به ثبت سفارش </a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="mt-4 pt-2 text-end">
+                            <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#UserDetailForm" class="btn btn-primary">ادامه به ثبت سفارش </a>
+                        </div>
+
+                        <div class="modal fade" id="UserDetailForm" tabindex="-1" style="display: none; padding-right: 17px;" aria-modal="true" role="dialog" aria-labelledby="AddAddressModalLabel" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content rounded shadow border-0">
+                                    <div class="modal-header border-bottom">
+                                        <h5 class="modal-title" id="UserDetailForm-title">لطفا مشخصات زیر را وارد نمایید </h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="بستن"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="bg-white p-3 rounded box-shadow">
+                                            <form id="user-detail-form" class="p-4" action="/confirmedOrder" method="post">
+                                                <div class="row">
+                                                    <div class="col-lg-6">
+                                                        <div class="mb-3">
+                                                            <label class="form-label"> نام <i class="mdi mdi-account"></i></label>
+                                                            <div class="form-icon position-relative">
+                                                                <input type="text" class="form-control" placeholder="نام" id="name-input" name="Name" required>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-6">
+                                                        <div class="mb-3">
+                                                            <label class="form-label"> نام خانوادگی <i class="mdi mdi-account"></i></label>
+                                                            <div class="form-icon position-relative">
+                                                                <input type="text" class="form-control" placeholder="نام خانوادگی" id="family-input" name="Family" required>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-6">
+                                                        <div class="mb-3">
+                                                            <label class="form-label"> شماره موبایل <i class="mdi mdi-cellphone"></i></label>
+                                                            <div class="form-icon position-relative">
+                                                                <input type="text" maxlength="11" class="form-control" placeholder="0912xxxxxx" id="mobile-input" name="Mobile" required>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">بستن </button>
+                                        <button type="button" id="submit-btn" class="btn btn-primary">ذخیره</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</section>
+@section Footer {
+    <cache expires-after="TimeSpan.FromHours(8)">
+        @await Component.InvokeAsync("Footer")
+    </cache>
+}
+
+@section Scripts {
+    <script>
+
+        $(window).on('load', function () {
+            $.ajax({
+                type: 'post',
+                url: '@Url.Action("GetOrderSum", "Account")',
+                success: function (result) {
+                    if (result.status == "success") {
+                        $("#sum-price").empty();
+                        $("#sum-price").append('<span>' + result.sum + ' تومان</span>');
+                    }
+                }
+            });
+        });
+
+        function minus(Id) {
+            $("#minus-orderDetailtId").val(Id);
+
+            $("#minus-form").submit();
+        }
+
+        function plus(Id) {
+            $("#plus-orderDetailtId").val(Id);
+
+            $("#plus-form").submit();
+        }
+
+        $("#submit-btn").click(function () {
+            var name = $("#name-input").val();
+            var family = $("#family-input").val();
+            var mobile = $("#mobile-input").val();
+
+            if (name == "") {
+                alert("نام را وارد نمایید!");
+
+                $("#name-input").focus();
+
+                return;
+            };
+
+            if (family == "") {
+                alert("نام خانوادگی را وارد نمایید!");
+
+                $("#family-input").focus();
+
+                return;
+            };
+
+            if (mobile == "") {
+                alert("شماره موبایل را وارد نمایید!");
+
+                $("#mobile-input").focus();
+
+                return;
+            } else {
+                var regex = new RegExp('^(\\+98|0)?9\\d{9}$');
+
+                if (!regex.test(mobile)) {
+                    alert("شماره موبایل صحیح وارد نمایید!");
+                    return;
+                }
+            };
+
+            $("#user-detail-form").submit();
+        });
+    </script>
+}

@@ -1,0 +1,233 @@
+﻿@model CoreLayer.ViewModels.Discount.EditDiscountViewModel
+@{
+    ViewData["Title"] = "ویرایش کد تخفیف";
+    ViewData["selected"] = "Discounts_Add";
+
+    string StartDate = ViewData["StartDate"]?.ToString() ?? "";
+    string FinishDate = ViewData["FinishDate"]?.ToString() ?? "";
+}
+
+<section>
+    <div class="card">
+        <div class="card-content">
+            <div class="card-body">
+                <ul class="nav nav-tabs mb-2">
+                    <li class="nav-item current">
+                        <a class="nav-link d-flex align-items-center active">
+                            <i class="bx bxs-discount"></i><span class="d-none d-sm-block">کد تخفیف</span>
+                        </a>
+                    </li>
+                </ul>
+                <div class="tab-content">
+                    <div class="tab-pane active">
+                        <form id="form" method="post">
+                            <input type="hidden" asp-for="Id" />
+
+                            <div class="row">
+                                <div class="col-12 col-sm-3 col-lg-3">
+                                    <div class="form-group">
+                                        <div class="controls">
+                                            <label asp-for="Code"></label>
+                                            <input asp-for="Code" type="text" class="form-control text-right">
+                                            <div class="help-block">
+                                                <span asp-validation-for="Code" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-3 col-lg-3">
+                                    <div class="form-group">
+                                        <div class="controls">
+                                            <label asp-for="Percent"></label>
+                                            <input asp-for="Percent" class="form-control text-right">
+                                            <div class="help-block">
+                                                <span asp-validation-for="Percent" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-6 col-lg-6">
+                                    <div class="form-group">
+                                        <div class="controls">
+                                            <label asp-for="UsableCount"></label>
+                                            <input asp-for="UsableCount" class="form-control text-right">
+                                            <div class="help-block">
+                                                <span asp-validation-for="UsableCount" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-6 col-lg-6">
+                                    <div class="form-group">
+                                        <div class="controls">
+                                            <label asp-for="MaximumPrice"></label>
+                                            <input asp-for="MaximumPrice" type="text" class="form-control text-right">
+                                            <div id="MaximumPriceConvert" class="help-block">
+                                                <span asp-validation-for="MaximumPrice" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-6 col-lg-6">
+                                    <div class="form-group">
+                                        <div class="controls">
+                                            <label asp-for="MinimumPrice"></label>
+                                            <input asp-for="MinimumPrice" type="text" class="form-control text-right">
+                                            <div id="MinimumPriceConvert" class="help-block">
+                                                <span asp-validation-for="MinimumPrice" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-6 col-lg-6">
+                                    <div class="form-group">
+                                        <div class="controls">
+                                            <label asp-for="StartDate"></label>
+                                            <input asp-for="StartDate" type="text" value="@StartDate" class="form-control text-left" data-jdp>
+                                            <div class="help-block">
+                                                <span asp-validation-for="StartDate" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <input type="hidden" asp-for="StartDateString" />
+
+
+                                <div class="col-12 col-sm-6 col-lg-6">
+                                    <div class="form-group">
+                                        <div class="controls">
+                                            <label asp-for="FinishDate"></label>
+                                            <input asp-for="FinishDate" type="text" value="@FinishDate" class="form-control text-left" data-jdp>
+                                            <div class="help-block">
+                                                <span asp-validation-for="FinishDate" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <input type="hidden" asp-for="FinishDateString" />
+
+
+                                <div class="col-12 d-flex flex-sm-row flex-column justify-content-end mt-1">
+                                    <button type="submit" class="btn btn-primary glow mb-1 mb-sm-0 mr-0 mr-sm-1">ذخیره</button>
+                                    <button onclick="history.back()" type="reset" class="btn btn-light">انصراف</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+    <script src="~/Admin/CustomJs/Wordifyfa/wordifyfa.min.js"></script>
+
+    <script>
+
+        $("#MaximumPrice").keyup(function (event) {
+
+            var value = $("#MaximumPrice").val();
+
+            var convert = wordifyfa(value);
+
+            if ($("#word-maximumprice").val() != "null") {
+                $("#word-maximumprice").remove();
+            }
+
+            $("#MaximumPriceConvert").append($("<span id='word-maximumprice' class='text-secondry'></span>").val(convert).html(convert));
+
+            var seperatevalue = separate(value);
+
+            $("#MaximumPrice").val(seperatevalue);
+
+            if (event.key === "Backspace" || event.key === "Delete") {
+
+                var value2 = $("#MaximumPrice").val().replace(/,\s?/g, "");
+
+                var seperatevalue2 = separate(value2);
+
+                $("#MaximumPrice").val(seperatevalue2);
+            }
+        });
+
+
+        $("#MinimumPrice").keyup(function (event) {
+
+            var value = $("#MinimumPrice").val();
+
+            var convert = wordifyfa(value);
+
+            if ($("#word-minimumprice").val() != "null") {
+                $("#word-minimumprice").remove();
+            }
+
+            $("#MinimumPriceConvert").append($("<span id='word-minimumprice' class='text-secondry'></span>").val(convert).html(convert));
+
+            var seperatevalue = separate(value);
+
+            $("#MinimumPrice").val(seperatevalue);
+
+            if (event.key === "Backspace" || event.key === "Delete") {
+
+                var value2 = $("#MinimumPrice").val().replace(/,\s?/g, "");
+
+                var seperatevalue2 = separate(value2);
+
+                $("#MinimumPrice").val(seperatevalue2);
+            }
+        });
+
+        function separate(Number) {
+            Number += '';
+            Number = Number.replace(',', '');
+            x = Number.split('.');
+            y = x[0];
+            z = x.length > 1 ? '.' + x[1] : '';
+            var rgx = /(\d+)(\d{3})/;
+            while (rgx.test(y))
+                y = y.replace(rgx, '$1' + ',' + '$2');
+            return y + z;
+        }
+
+        $(window).on('load', function () {
+            var MaximumPriceValue = $("#MaximumPrice").val();
+            var MinimumPriceValue = $("#MinimumPrice").val();
+
+            var MaximumPrice = separate(MaximumPriceValue);
+            $("#MaximumPrice").val(MaximumPrice);
+
+            var MinimumPrice = separate(MinimumPriceValue);
+            $("#MinimumPrice").val(MinimumPrice);
+        });
+
+        $("#form").submit(function () {
+            var MaximumPriceValue = $("#MaximumPrice").val();
+            var MinimumPriceValue = $("#MinimumPrice").val();
+
+            var MaximumPriceNormalValue = MaximumPriceValue.replace(/,\s?/g, "");
+            var MinimumPriceNormalValue = MinimumPriceValue.replace(/,\s?/g, "");
+
+            $("#MaximumPrice").val(MaximumPriceNormalValue);
+            $("#MinimumPrice").val(MinimumPriceNormalValue);
+
+            var StartDateValue = $("#StartDate").val();
+            $("#StartDateString").val(StartDateValue);
+
+            var FinishDateValue = $("#FinishDate").val();
+            $("#FinishDateString").val(FinishDateValue);
+        });
+
+        jalaliDatepicker.startWatch();
+    </script>
+}

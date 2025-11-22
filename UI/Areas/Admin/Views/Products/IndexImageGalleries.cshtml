@@ -1,0 +1,47 @@
+﻿@model ICollection<DataLayer.Entities.Product.ImageGallery>
+@using CoreLayer.Utilities
+@{
+    ViewData["Title"] = "گالری تصاویر";
+    ViewData["selected"] = "Products_Index";
+    int ProductId = ViewBag.ProductId;
+}
+
+<a href="/Admin/Products/ImageGalleries/Add/@ProductId" class="btn btn-success mb-2"> افزودن تصویر جدید <i class="bx bxs-image-add"></i></a>
+
+<div class="card">
+    <div class="table-responsive">
+        <div class="dataTables_wrapper no-footer">
+            <table class="table mb-0 table-striped table-hover no-footer">
+                <thead class="thead-dark">
+                    <tr role="row">
+                        <th>تصویر</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null)
+                    {
+                        @foreach (var Images in Model)
+                        {
+                            <tr>
+                                <td class="text-bold-700">
+                                    <img src="@FilePath.ProductImageGalleryPath@Images.ImageName" class="rounded-circle mr-1" height="70" width="70">
+                                </td>
+
+                                <td class="text-bold-700">
+                                    <a title="حذف" href="/Admin/Products/ImageGalleries/Delete/@Images.Id"><i class="bx bxs-trash text-danger"></i></a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="1" class="text-center">موردی برای نمایش وجود ندارد</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

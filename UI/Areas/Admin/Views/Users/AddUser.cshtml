@@ -1,0 +1,122 @@
+﻿@model CoreLayer.ViewModels.Account.AddUserViewModel
+@{
+    ViewData["Title"] = "افزودن کاربر جدید";
+    ViewData["selected"] = "Users_Add";
+}
+<section>
+    <div class="card">
+        <div class="card-content">
+            <div class="card-body">
+                <ul class="nav nav-tabs mb-2">
+                    <li class="nav-item current">
+                        <a class="nav-link d-flex align-items-center active">
+                            <i class="bx bx-user mr-25"></i><span class="d-none d-sm-block">حساب کاربری</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <div class="tab-pane active">
+                        <form method="post">
+                            <div class="row">
+                                <div class="col-12 col-sm-6 col-lg-6">
+                                    <div class="form-group">
+                                        <div class="controls">
+                                            <label asp-for="UserName"></label>
+                                            <input asp-for="UserName" type="text" class="form-control text-right">
+                                            <div class="help-block">
+                                                <span asp-validation-for="UserName" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <div class="controls">
+                                            <label asp-for="Name"></label>
+                                            <input asp-for="Name" type="text" class="form-control text-left">
+                                            <div class="help-block">
+                                                <span asp-validation-for="Name" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <div class="controls">
+                                            <label asp-for="Family"></label>
+                                            <input asp-for="Family" type="text" class="form-control text-left">
+                                            <div class="help-block">
+                                                <span asp-validation-for="Family" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <div class="controls">
+                                            <label asp-for="Mobile"></label>
+                                            <input asp-for="Mobile" type="text" class="form-control text-right">
+                                            <div class="help-block">
+                                                <span asp-validation-for="Mobile" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-6 col-lg-6">
+                                    <div class="form-group">
+                                        <div class="controls">
+                                            <label asp-for="Password"></label>
+                                            <input asp-for="Password" type="password" class="form-control text-right">
+                                            <div class="help-block">
+                                                <span asp-validation-for="Password" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <div class="controls">
+                                            <label asp-for="ConfirmPassword"></label>
+                                            <input asp-for="ConfirmPassword" type="password" class="form-control text-right">
+                                            <div class="help-block">
+                                                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <div class="controls">
+                                            <label asp-for="Email"></label>
+                                            <input asp-for="Email" type="email" class="form-control text-right">
+                                            <div class="help-block">
+                                                <span asp-validation-for="Email" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <div class="controls">
+                                            <label asp-for="Type"></label>
+                                            <select asp-for="Type" class="form-control">
+                                                <option value="1">کاربر عادی</option>
+                                                <option value="0">ادمین</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 d-flex flex-sm-row flex-column justify-content-end mt-1">
+                                    <button type="submit" class="btn btn-primary glow mb-1 mb-sm-0 mr-0 mr-sm-1">ذخیره</button>
+                                    <button onclick="history.back()" type="reset" class="btn btn-light">انصراف</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@section Scripts
+{
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+}

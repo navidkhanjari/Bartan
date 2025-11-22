@@ -1,0 +1,86 @@
+﻿@model CoreLayer.ViewModels.Account.LoginViewModel
+
+@{
+    ViewData["Title"] = "ثبت نام و ورود";
+
+    bool registerAndSendSmsCode = false;
+    bool resendCode = false;
+
+    if (ViewData["registerAndSendSmsCode"] != null)
+    {
+        registerAndSendSmsCode = (bool)ViewData["registerAndSendSmsCode"]!;
+    }
+
+    if (ViewData["resendCode"] != null)
+    {
+        resendCode = (bool)ViewData["resendCode"]!;
+    }
+}
+@section Footer {
+    @await Component.InvokeAsync("Footer")
+}
+
+
+<div class="login-block md:py-20 py-10">
+    <div class="container">
+        <div class="content-main flex gap-y-8 max-md:flex-col">
+            <div class="w-full md:w-1/2 md:mx-auto border-line">
+                <div class="heading4">@ViewData["Title"]</div>
+                <form class="form md:mt-7 mt-4" method="post">
+                    <input asp-for="RememberMe" value="true" type="hidden" />
+                    <div class="flex flex-col gap-y-2">
+                        <input asp-for="Mobile" class="border-line px-4 pt-3 pb-3 w-full rounded-lg" type="number" placeholder="شماره تماس">
+                        <span asp-validation-for="Mobile" class="text-red-300"></span>
+                    </div>
+
+                    @if (registerAndSendSmsCode)
+                    {
+                        <div class="flex flex-col gap-y-2">
+                            <input asp-for="OneTimeUseCode" class="border-line px-4 pt-3 pb-3 w-full rounded-lg" type="number" maxlength="4" placeholder="کد 4 رقمی">
+                        </div>
+                    }
+
+                    @if (resendCode)
+                    {
+                        <div class="flex items-center gap-x-2">
+                            <p class="opacity-90">پیامکی دریافت نکرده اید؟</p>
+                            <a href="#" class="text-sm text-secondary ">ارسال مجدد پیامک</a>
+                        </div>
+                    }
+
+                    <div class="block-button md:mt-7 mt-4">
+                        <button id="submit-btn" type="submit" class="button-main bg-black text-white w-full">@ViewData["Title"]</button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts
+{
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+    <script>
+
+        $(document).ready(function () {
+            const submitBtn = $('#submit-btn');
+
+            $('.form').on('submit', function () {
+                submitBtn.prop('disabled', true).addClass('opacity-50 cursor-not-allowed');
+            });
+        });
+
+
+
+        $('#Mobile').keypress(function (e) {
+
+            var charCode = (e.which) ? e.which : event.keyCode
+
+            if (String.fromCharCode(charCode).match(/[^0-9]/g))
+
+                return false;
+        });
+    </script>
+}

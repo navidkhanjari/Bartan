@@ -1,0 +1,159 @@
+﻿@{
+    ViewData["Title"] = "صفحه اصلی";
+}
+
+@section MetaTags {
+    <meta name="description" content="ناک استور یک فروشگاه اینترنتی است که سعی در ارائه بهترین کیفیت محصولات با بهترین قیمت را برای شما دارد" />
+    <meta name="twitter:description" content="ناک استور یک فروشگاه اینترنتی است که سعی در ارائه بهترین کیفیت محصولات با بهترین قیمت را برای شما دارد" />
+    <meta name="keywords" content="ناک استور یک فروشگاه اینترنتی است که سعی در ارائه بهترین کیفیت محصولات با بهترین قیمت را برای شما دارد" />
+    <meta name="og:description" content="ناک استور یک فروشگاه اینترنتی است که سعی در ارائه بهترین کیفیت محصولات با بهترین قیمت را برای شما دارد" />
+    <meta property="og:url" content="https://nakstore.ir/" />
+    <link rel=“canonical” href=“https://nakstore.ir/” />
+}
+
+@section Header {
+    @await Component.InvokeAsync("Header", new { showBreadcrumb = false, pageName = "" , showSlider = true })
+}
+
+@section Footer {
+    @await Component.InvokeAsync("Footer")
+}
+
+@await Component.InvokeAsync("MainCategories")
+
+@await Component.InvokeAsync("SliderProducts")
+
+@await Component.InvokeAsync("NewestProducts")
+
+@await Component.InvokeAsync("HomeBanners")
+
+@await Component.InvokeAsync("MostSellingProducts")
+
+<div class="testimonial-block md:pt-20 md:pb-16 pt-10 pb-8 md:mt-20 mt-10 bg-surface">
+    <div class="container">
+        <div class="heading3 text-center">نظر مشتریان</div>
+        <div class="list-testimonial pagination-mt40 md:mt-10 mt-6">
+            <div class="swiper swiper-list-testimonial h-full relative">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="testimonial-item style-one h-full">
+                            <div class="testimonial-main bg-white p-8 rounded-2xl h-full">
+                                <div class="flex items-center gap-1">
+                                    <i class="ph-fill ph-star text-yellow"></i>
+                                    <i class="ph-fill ph-star text-yellow"></i>
+                                    <i class="ph-fill ph-star text-yellow"></i>
+                                    <i class="ph-fill ph-star text-yellow"></i>
+                                    <i class="ph-fill ph-star text-yellow"></i>
+                                </div>
+                                <div class="heading6 title mt-4">انواع سبک ها!</div>
+                                <div class="desc mt-2">"فروشگاه فوق العاده!انتخاب عالی ، قیمت منصفانه و کارکنان دوستانه.بسیار توصیه می شودکیفیت محصولات استثنایی است و قیمت ها بسیار مناسب هستند!"</div>
+                                <div class="text-button name mt-4">لادن برادران</div>
+                                <div class="caption2 date text-secondary2 mt-1">۲۰ اردیبهشت ۱۴۰۳</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-item style-one h-full">
+                            <div class="testimonial-main bg-white p-8 rounded-2xl h-full">
+                                <div class="flex items-center gap-1">
+                                    <i class="ph-fill ph-star text-yellow"></i>
+                                    <i class="ph-fill ph-star text-yellow"></i>
+                                    <i class="ph-fill ph-star text-yellow"></i>
+                                    <i class="ph-fill ph-star text-yellow"></i>
+                                    <i class="ph-fill ph-star text-yellow"></i>
+                                </div>
+                                <div class="heading6 title mt-4">کیفیت لباس!</div>
+                                <div class="desc mt-2">"مجموعه مد سیترووب یک تغییر دهنده بازی است!قطعات منحصر به فرد و مرسوم ، سبک من را کاملاً تغییر داده است.راحت ، شیک و همیشه در روند است."</div>
+                                <div class="text-button name mt-4">الناز اکبری</div>
+                                <div class="caption2 date text-secondary2 mt-1">۱۴ مرداد ۱۴۰۳</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-item style-one h-full">
+                            <div class="testimonial-main bg-white p-8 rounded-2xl h-full">
+                                <div class="flex items-center gap-1">
+                                    <i class="ph-fill ph-star text-yellow"></i>
+                                    <i class="ph-fill ph-star text-yellow"></i>
+                                    <i class="ph-fill ph-star text-yellow"></i>
+                                    <i class="ph-fill ph-star text-yellow"></i>
+                                    <i class="ph-fill ph-star text-yellow"></i>
+                                </div>
+                                <div class="heading6 title mt-4">خدمات مشتری!</div>
+                                <div class="desc mt-2">"من کاملاً عاشق این مغازه هستم!محصولات با کیفیت بالا هستند و خدمات مشتری بسیار عالی است.من همیشه دقیقاً با آنچه نیاز دارم و لبخندی بر لب می گذارم."</div>
+                                <div class="text-button name mt-4">حسین ربانی</div>
+                                <div class="caption2 date text-secondary2 mt-1">۱۰ مهر ۱۴۰۳</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-item style-one h-full">
+                            <div class="testimonial-main bg-white p-8 rounded-2xl h-full">
+                                <div class="flex items-center gap-1">
+                                    <i class="ph-fill ph-star text-yellow"></i>
+                                    <i class="ph-fill ph-star text-yellow"></i>
+                                    <i class="ph-fill ph-star text-yellow"></i>
+                                    <i class="ph-fill ph-star text-yellow"></i>
+                                    <i class="ph-fill ph-star text-yellow"></i>
+                                </div>
+                                <div class="heading6 title mt-4">کیفیت لباس!</div>
+                                <div class="desc mt-2">"من نمی توانم به اندازه کافی از لباس باکیفیت آنوژ استفاده کنم.راحت ، شیک و همیشه در روند است.محصولات با کیفیت بالا هستند و خدمات مشتری بسیار عالی است."</div>
+                                <div class="text-button name mt-4">محمد حسن فرهادی</div>
+                                <div class="caption2 date text-secondary2 mt-1">۱۷ خرداد ۱۴۰۳</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-item style-one h-full">
+                            <div class="testimonial-main bg-white p-8 rounded-2xl h-full">
+                                <div class="flex items-center gap-1">
+                                    <i class="ph-fill ph-star text-yellow"></i>
+                                    <i class="ph-fill ph-star text-yellow"></i>
+                                    <i class="ph-fill ph-star text-yellow"></i>
+                                    <i class="ph-fill ph-star text-yellow"></i>
+                                    <i class="ph-fill ph-star text-yellow"></i>
+                                </div>
+                                <div class="heading6 title mt-4">خدمات مشتری!</div>
+                                <div class="desc mt-2">"من عاشق این فروشگاه هستم!محصولات همیشه با کیفیت بالا هستند و کارکنان فوق العاده دوستانه و مفید هستند.آنها از راه خود خارج می شوند تا مطمئن شوند که من از خرید خود راضی هستم."</div>
+                                <div class="text-button name mt-4">محمدحسن فرهادی</div>
+                                <div class="caption2 date text-secondary2 mt-1">۲۰ آذر ۱۴۰۳</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@await Component.InvokeAsync("MostVisitedProducts")
+
+<div class="benefit-block md:py-20 py-10">
+    <div class="container">
+        <div class="list-benefit grid items-start lg:grid-cols-4 grid-cols-2 gap-[30px]">
+            <div class="benefit-item flex flex-col items-center justify-center">
+                <i class="icon-phone-call lg:text-7xl text-5xl"></i>
+                <div class="heading6 text-center mt-5">سرویس مشتری ۲۴ ساعته</div>
+                <div class="caption1 text-secondary text-center mt-3">ما در اینجا هستیم تا در مورد هرگونه سؤال یا نگرانی شما به شما کمک کنیم ، 24/7.</div>
+            </div>
+            <div class="benefit-item flex flex-col items-center justify-center">
+                <i class="icon-return lg:text-7xl text-5xl"></i>
+                <div class="heading6 text-center mt-5">۱۴ روز ضمانت بازشگت وجه</div>
+                <div class="caption1 text-secondary text-center mt-3">اگر از خرید خود راضی نیستید ، به سادگی آن را در مدت 14 روز برای بازپرداخت برگردانید.</div>
+            </div>
+            <div class="benefit-item flex flex-col items-center justify-center">
+                <i class="icon-guarantee lg:text-7xl text-5xl"></i>
+                <div class="heading6 text-center mt-5">ضمانت ما</div>
+                <div class="caption1 text-secondary text-center mt-3">ما در پشت محصولات و خدمات خود ایستاده و رضایت شما را تضمین می کنیم.</div>
+            </div>
+            <div class="benefit-item flex flex-col items-center justify-center">
+                <i class="icon-delivery-truck lg:text-7xl text-5xl"></i>
+                <div class="heading6 text-center mt-5">حمل و نقل در سراسر ایران</div>
+                <div class="caption1 text-secondary text-center mt-3">ما محصولات خود را در سراسر ایران ارسال می کنیم و آنها را در دسترس مشتریان در همه جا قرار می دهیم.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

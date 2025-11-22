@@ -1,0 +1,73 @@
+﻿@model ICollection<DataLayer.Entities.Banners.Banner>
+@using CoreLayer.Utilities
+@{
+	ViewData["Title"] = "لیست بنر ها";
+	ViewData["selected"] = "Banners_Index";
+}
+
+<a href="/Admin/Banners/Add" class="btn btn-success mb-2"> افزودن بنر جدید <i class="bx bx-list-plus"></i></a>
+
+<section>
+	<div class="card">
+		<div class="table-responsive">
+			<div class="dataTables_wrapper no-footer">
+				<table class="table mb-0 table-striped table-hover no-footer">
+					<thead class="thead-dark">
+						<tr role="row">
+							<th>تصویر</th>
+							<th>آلت تصویر</th>
+							<th>متن</th>
+							<th>لینک</th>
+							<th>موقعیت</th>
+							<th>وضعیت</th>
+							<th>عملیات</th>
+						</tr>
+					</thead>
+					<tbody class="table-striped">
+						@if (Model != null && Model.Count > 0)
+						{
+							@foreach (var Banners in Model)
+							{
+								<tr role="row" class="odd">
+									<td class="text-bold-700">
+										<img class="rounded-circle mr-1" src="@FilePath.BannerImagePath@Banners.ImageName" height="70" width="70">
+									</td>
+									<td>@Banners.ImageAlt</td>
+									<td>@Banners.Text</td>
+									<td>@Banners.Link</td>
+									@if (Banners.Position == DataLayer.Entities.Banners.Position.Top)
+									{
+										<td>بنر بالا</td>
+									}
+									else
+									{
+										<td>بنر پایین</td>
+									}
+
+									@if (Banners.Active)
+									{
+										<td><i class='bx bx-checkbox-checked text-success'></i></td>
+									}
+									else
+									{
+										<td><i class='bx bxs-x-square text-danger'></i></td>
+									}
+									<td>
+										<a title="ویرایش" href="/Admin/Banners/Edit/@Banners.Id"><i class="bx bxs-edit-alt text-warning"></i></a>
+										<a title="جزییات" href="/Admin/Banners/Detail/@Banners.Id"><i class="bx bx-detail text-secondary"></i></a>
+									</td>
+								</tr>
+							}
+						}
+						else
+						{
+							<tr>
+								<td colspan="7" class="text-center">موردی برای نمایش وجود ندارد</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</section>

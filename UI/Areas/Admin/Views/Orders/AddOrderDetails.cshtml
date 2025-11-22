@@ -1,0 +1,106 @@
+﻿@model CoreLayer.ViewModels.Orders.OrderDetails.AddOrderDetailViewModel
+@{
+	ViewData["Title"] = "افزودن اقلام به سفارش";
+	ViewData["selected"] = "Orders_Add";
+	int OrderId = ViewBag.OrderId;
+}
+<section>
+	<div class="card">
+		<div class="card-content">
+			<div class="card-body">
+				<ul class="nav nav-tabs mb-2">
+					<li class="nav-item current">
+						<a class="nav-link d-flex align-items-center active">
+							<i class="bx bxs-receipt"></i><span class="d-none d-sm-block">محصول</span>
+						</a>
+					</li>
+				</ul>
+				<div class="alert bg-rgba-warning alert-dismissible mb-2" role="alert">
+					<button type="button" class="close" data-dismiss="alert" aria-label="بستن">
+						<span aria-hidden="true">×</span>
+					</button>
+					<div class="d-flex align-items-center">
+						<i class="bx bx-error-circle"></i>
+						<span>
+							کد محصول باید به صورت کامل دقیق و یکسان باشد!
+						</span>
+					</div>
+				</div>
+				<div class="tab-content">
+					<div class="tab-pane active">
+						<form method="post" id="form">
+							<input asp-for="OrderId" value="@OrderId" type="hidden" />
+							<div class="row">
+								<div class="col-12 col-sm-6 col-lg-6">
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="ItemCode"></label>
+											<input asp-for="ItemCode" type="text" class="form-control text-right">
+											<div class="help-block">
+												<span asp-validation-for="ItemCode" class="text-danger"></span>
+											</div>
+										</div>
+									</div>
+
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="ItemCount"></label>
+											<input asp-for="ItemCount" type="text" class="form-control text-right">
+											<div class="help-block">
+												<span asp-validation-for="ItemCount" class="text-danger"></span>
+											</div>
+										</div>
+									</div>
+
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="ItemDetail"></label>
+											<input asp-for="ItemDetail" type="text" class="form-control text-left">
+											<div class="help-block">
+												<span asp-validation-for="ItemDetail" class="text-danger"></span>
+											</div>
+										</div>
+									</div>
+
+								</div>
+
+								<div class="col-12 col-sm-6 col-lg-6">
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="ItemColorName"></label>
+											<input asp-for="ItemColorName" type="text" class="form-control text-left">
+											<div class="help-block">
+												<span asp-validation-for="ItemColorName" class="text-danger"></span>
+											</div>
+										</div>
+									</div>
+
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="ItemPrice"></label>
+											<input asp-for="ItemPrice" type="text" class="form-control text-right">
+											<div class="help-block">
+												<span asp-validation-for="ItemPrice" class="text-danger"></span>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<div class="col-12 d-flex flex-sm-row flex-column justify-content-end mt-1">
+									<button type="submit" class="btn btn-primary glow mb-1 mb-sm-0 mr-0 mr-sm-1">ذخیره</button>
+									<button onclick="history.back()" type="reset" class="btn btn-light">انصراف</button>
+								</div>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+@section Scripts
+{
+	<script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+	<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+}

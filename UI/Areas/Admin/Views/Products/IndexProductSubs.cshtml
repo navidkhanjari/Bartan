@@ -1,0 +1,54 @@
+﻿@model ICollection<DataLayer.Entities.Product.ProductSub>
+@{
+    ViewData["Title"] = "لیست محصولات زیر شاخه";
+    ViewData["selected"] = "Products_Index";
+    int ProductId = ViewBag.ProductId;
+}
+
+<a href="/Admin/ProductSubs/Add/@ProductId" class="btn btn-success mb-2"> افزودن محصول جدید <i class="bx bx-list-plus"></i></a>
+
+<section>
+    <div class="card">
+        <div class="table-responsive">
+            <div class="dataTables_wrapper no-footer">
+                <table class="table mb-0 table-striped table-hover no-footer">
+                    <thead class="thead-dark">
+                        <tr role="row">
+                            <th>رنگ</th>
+                            <th>کد رنگ</th>
+                            <th>تعداد</th>
+                            <th>سایز بندی*</th>
+                            <th>سایز</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null)
+                        {
+                            @foreach (var ProductSubs in Model)
+                            {
+                                <tr role="row" class="odd">
+                                    <td>@ProductSubs.ColorName</td>
+                                    <td>@ProductSubs.ColorCode</td>
+                                    <td>@ProductSubs.Count</td>
+                                    <td>@ProductSubs.NumericSize</td>
+                                    <td>@ProductSubs.Size</td>
+                                    <td>
+                                        <a title="ویرایش" href="/Admin/ProductSubs/Edit/@ProductSubs.Id"><i class="bx bxs-edit-alt text-warning"></i></a>
+                                        <a title="جزییات" href="/Admin/ProductSubs/Detail/@ProductSubs.Id"><i class="bx bx-detail text-secondary"></i></a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center">موردی برای نمایش وجود ندارد</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>

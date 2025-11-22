@@ -1,0 +1,58 @@
+﻿@using CoreLayer.Utilities
+@model ICollection<DataLayer.Entities.Categories.Category>
+@{
+    ViewData["Title"] = "لیست دسته بندی ها";
+    ViewData["selected"] = "Categories_Index";
+}
+
+<a href="/Admin/Categories/Add" class="btn btn-success mb-2"> افزودن دسته بندی جدید <i class="bx bx-list-plus"></i></a>
+
+<section>
+    <div class="card">
+        <div class="table-responsive">
+            <div class="dataTables_wrapper no-footer">
+                <table class="table mb-0 table-striped table-hover no-footer">
+                    <thead class="thead-dark">
+                        <tr role="row">
+                            <th>تصویر</th>
+                            <th>نام</th>
+                            <th>زیر دسته بندی ها</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null)
+                        {
+                            @foreach (var Categories in Model)
+                            {
+                                <tr role="row" class="odd">
+                                    <td class="text-bold-700">
+                                        <img class="rounded-circle mr-1" src="@FilePath.CategoryImagePath@Categories.ImageName" height="70" width="70">
+                                    </td>
+                                    <td>
+                                        @Categories.Name
+                                    </td>
+                                    <td>
+                                        @Categories.SubCategories.Count
+                                    </td>
+                                    <td>
+                                        <a title="ویرایش" href="/Admin/Categories/Edit/@Categories.Id"><i class="bx bxs-edit-alt text-warning"></i></a>
+                                        <a title="جزییات" href="/Admin/Categories/Detail/@Categories.Id"><i class="bx bx-detail text-secondary"></i></a>
+                                        <a title="زیر دسته بندی ها" href="/Admin/SubCategories/@Categories.Id"><i class="bx bx-list text-info"></i></a>
+                                        <a title="افزودن زیر دسته بندی" href="/Admin/SubCategories/Add/@Categories.Id"><i class="bx bx-list-plus text-info"></i></a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="3" class="text-center">موردی برای نمایش وجود ندارد</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>

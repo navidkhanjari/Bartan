@@ -1,0 +1,70 @@
+﻿@using System.Net
+@model DataLayer.Entities.Configs.Config
+@{
+    ViewData["Title"] = "تماس با ما";
+
+    var pageUrl = $"{Context.Request.Scheme}://{Context.Request.Host}{Context.Request.Path}{Context.Request.QueryString}";
+    var title = Model.ContactUsMetaTitle;
+    var description = Html.Raw(WebUtility.HtmlDecode(@Model.ContactUsMetaDescription));
+}
+@section MetaTags {
+    @if ((bool)Model.ContactUsIndexPage && (bool)Model.ContactUsFollow)
+    {
+        <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:standard" />
+    }
+    else if ((bool)Model.ContactUsIndexPage && !(bool)Model.ContactUsFollow)
+    {
+        <meta name="robots" content="nofollow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:standard" />
+    }
+    else if (!(bool)Model.ContactUsIndexPage && (bool)Model.ContactUsFollow)
+    {
+        <meta name="robots" content="follow, noindex, max-snippet:-1, max-video-preview:-1, max-image-preview:standard" />
+    }
+
+    <meta name="description" content="@description" />
+
+    <meta name="twitter:description" content="@description" />
+
+    <meta property="og:description" content="@description" />
+    <meta property="og:url" content="@pageUrl" />
+    <meta property="og:updated_time" content="@DateTime.Now" />
+}
+
+
+@section Footer {
+    @await Component.InvokeAsync("Footer")
+}
+
+@section Header {
+    @await Component.InvokeAsync("Header", new { showBreadcrumb = true, pageName = "تماس با ما" })
+}
+
+
+<div class="contact-us md:py-20 py-10">
+    <div class="container">
+        <div class="flex justify-between max-lg:flex-col gap-y-10">
+            <div class="left lg:w-2/3 lg:pr-4">
+                <div class="heading3">@(Model.ContactUsPageFormTitle ?? "ما را این خط دنبال کنید")</div>
+                <div class="body1 text-secondary2 mt-3">@(Model.ContactUsPageFormSubTitle ?? "برای ارتباط با تیم فروش از فرم زیر استفاده کنید")</div>
+
+                @await Component.InvokeAsync("ContactUsForm")
+            </div>
+            <div class="right lg:w-1/4 lg:pl-4">
+                <div class="item">
+                    <div class="heading4">فروشگاه ما</div>
+                    <p class="mt-3">@Model.Address</p>
+                    <p class="mt-3">موبایل: <span class="whitespace-nowrap">@Model.PhoneNumber</span></p>
+                    <p class="mt-1">تلفن: <span class="whitespace-nowrap">@Model.TellPhone</span></p>
+                </div>
+                <div class="item mt-10">
+                    <div class="heading4">ساعات کاری </div>
+                    <p class="mt-3">@Model.WorkDateTime</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="map xl:h-[600px] sm:h-[500px] h-[450px] overflow-hidden">
+    <iframe class="w-full h-full" src="@Model.MapLocation" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>

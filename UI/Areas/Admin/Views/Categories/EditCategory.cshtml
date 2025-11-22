@@ -1,0 +1,114 @@
+﻿@using CoreLayer.Utilities
+@model CoreLayer.ViewModels.Category.EditCategoryViewModel
+@{
+    ViewData["Title"] = "ویرایش دسته بندی";
+    ViewData["selected"] = "Categories_Add";
+}
+
+<section>
+    <div class="card">
+        <div class="card-content">
+            <div class="card-body">
+                <ul class="nav nav-tabs mb-2">
+                    <li class="nav-item current">
+                        <a class="nav-link d-flex align-items-center active">
+                            <i class="bx bx-list-ul mr-25"></i><span class="d-none d-sm-block">دسته بندی</span>
+                        </a>
+                    </li>
+                </ul>
+                <div class="tab-content">
+                    <div class="tab-pane active">
+                        <form method="post" enctype="multipart/form-data">
+                            <input type="hidden" asp-for="CategoryId" />
+                            <div class="row">
+                                <div class="card-title-details d-flex align-items-center mb-1 ml-1">
+									<div class="avatar bg-rgba-primary p-25 mr-2 ml-0">
+										<img id="Selected-Image" class="img-fluid" src="@FilePath.CategoryImagePath@Model.ImageName" height="70" width="70">
+									</div>
+									<div class="mt-n25">
+										<h5>تصویر پست</h5>
+										<p class="text-info">راهنمای سایز : Width:800px , Height : 600px</p>
+										<div class="card-subtitle">درصورت وارد کردن تصویر جدید تصویر فعلی حذف میشود</div>
+									</div>
+								</div>
+
+								<div class="col-12 col-md-12 mb-1">
+									<fieldset>
+										<div class="input-group">
+											<div class="custom-file">
+												<input asp-for="NewImage" type="file" class="custom-file-input">
+												<label class="custom-file-label">انتخاب تصویر</label>
+											</div>
+										</div>
+									</fieldset>
+									<div class="help-block">
+										<span asp-validation-for="NewImage" class="text-danger"></span>
+									</div>
+								</div>
+
+                                <div class="col-12 col-sm-6 col-lg-6">
+                                    <div class="form-group">
+                                        <div class="controls">
+                                            <label asp-for="Name"></label>
+                                            <input asp-for="Name" type="text" class="form-control text-left">
+                                            <div class="help-block">
+                                                <span asp-validation-for="Name" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-6 col-lg-6">
+                                    <div class="form-group">
+                                        <div class="controls">
+                                            <label asp-for="MetaTitle"></label>
+                                            <input asp-for="MetaTitle" type="text" class="form-control text-left">
+                                            <div class="help-block">
+                                                <span asp-validation-for="MetaTitle" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-6 col-lg-6">
+                                    <div class="form-group">
+                                        <div class="controls">
+                                            <label asp-for="MetaDescription"></label>
+                                            <input asp-for="MetaDescription" type="text" class="form-control text-left">
+                                            <div class="help-block">
+                                                <span asp-validation-for="MetaDescription" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-6 col-lg-6">
+                                    <div class="form-group">
+                                        <div class="controls">
+                                            <label asp-for="MetaKeyWords"></label>
+                                            <input asp-for="MetaKeyWords" type="text" class="form-control text-left" placeholder="کلمه کلیدی1,کلمه کلیدی2,کلمه کلیدی3">
+                                            <div class="help-block">
+                                                <span asp-validation-for="MetaKeyWords" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 d-flex flex-sm-row flex-column justify-content-end mt-1">
+                                    <button type="submit" class="btn btn-primary glow mb-1 mb-sm-0 mr-0 mr-sm-1">ذخیره</button>
+                                    <button onclick="history.back()" type="reset" class="btn btn-light">انصراف</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts
+{
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+}

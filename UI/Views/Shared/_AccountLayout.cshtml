@@ -1,0 +1,98 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <meta http-equiv="content-type" content="text/html;charset=utf-8" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow" />
+    <meta name="copyright" content="nakstore" />
+    <meta name="author" content="web master design" />
+    <meta property="og:title" content="@ViewData["Title"] | برتن" />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:site_name" content="فروشگاه اینترنتی برتن" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:title" content="@ViewData["Title"] | برتن" />
+    @RenderSection("MetaTags", false)
+    <title>Bartan | برتن </title>
+    <link rel="shortcut icon" href="~/Site/assets/images/fav.png" type="image/x-icon" />
+    <link rel="stylesheet" href="~/Site/assets/css/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="~/Site/assets/css/style.css" />
+    <link rel="stylesheet" href="~/Site/dist/output-scss.css" />
+    <link rel="stylesheet" href="~/Site/dist/output-tailwind.css" />
+</head>
+
+<body>
+    @await Component.InvokeAsync("TopNav")
+    @RenderSection("Header", false)
+    
+    <div class="my-account-block md:py-20 py-10">
+        <div class="container">
+            <div class="content-main lg:px-[60px] md:px-4 flex gap-y-8 max-md:flex-col w-full">
+                <partial name="_AccountDashbord" />
+                <div class="right list-filter md:w-2/3 w-full xl:pr-[3.125rem] pr-2.5">
+                    @RenderBody()
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @RenderSection("Footer", false)
+
+    <script src="~/Site/assets/js/phosphor-icons.js"></script>
+    <script src="~/Site/assets/js/swiper-bundle.min.js"></script>
+    <script src="~/Site/assets/js/main.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/SweetAlert/SweetAlert.js"></script>
+    <script src="~/SweetAlert/SweetAlertv11.7.5.js"></script>
+
+    <script>
+        function LogOut(event) {
+            Swal.fire({
+                title: 'آیااطمینان دارید؟',
+                text: 'خروج از حساب کاربری',
+                icon: "info",
+                showCancelButton: true,
+                cancelButtonText: 'خیر',
+                canceButtonClass: 'btn btn-danger',
+                showConfirButton: true,
+                confirmButtonText: 'بله',
+                confirmButtonClass: 'btn btn-success'
+            }).then((result) => {
+                if (result.value) {
+                    $("#LogOutAccount").submit();
+                }
+            });
+
+            return false;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('[data-modal-target]').forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetId = button.getAttribute('data-modal-target');
+                    const modal = document.getElementById(targetId);
+                    if (modal) modal.classList.remove('hidden');
+                });
+            });
+
+            document.querySelectorAll('[data-modal-close]').forEach(button => {
+                button.addEventListener('click', () => {
+                    const modal = button.closest('.modal');
+                    if (modal) modal.classList.add('hidden');
+                });
+            });
+
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', e => {
+                    if (e.target === modal) {
+                        modal.classList.add('hidden');
+                    }
+                });
+            });
+        });
+    </script>
+    @RenderSection("Scripts", false)
+</body>
+</html>
+

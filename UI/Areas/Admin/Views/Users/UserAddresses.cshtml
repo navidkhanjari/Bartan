@@ -1,0 +1,82 @@
+﻿@model List<DataLayer.Entities.Users.Address>
+
+@{
+	ViewData["Title"] = "آدرس های کاربر";
+	ViewData["selected"] = "Users_Index";
+	int UserId = ViewBag.UserId;
+}
+
+<a href="/Admin/Users/Addresses/Add/@UserId" class="btn btn-success mb-2"> افزودن آدرس جدید <i class='bx bx-map'></i></a>
+
+<section id="table-transactions">
+	<div class="card">
+		<div class="table-responsive">
+			<div class="dataTables_wrapper no-footer">
+				<table class="table mb-0 table-striped table-hover no-footer">
+					<thead class="thead-dark">
+						<tr role="row">
+							<th>استان</th>
+							<th>شهر</th>
+							<th>آدرس</th>
+							<th>کد پستی</th>
+							<th>شماره تماس</th>
+							<th>وضعیت</th>
+							<th>عملیات</th>
+						</tr>
+					</thead>
+					<tbody>
+						@if (Model != null)
+						{
+							@foreach (var Address in Model)
+							{
+								<tr role="row" class="odd">
+									<td>
+										@Address.Shire
+									</td>
+									<td>
+										@Address.City
+									</td>
+									<td>
+										@Address.Detail
+									</td>
+									<td>
+										@Address.PostalCode
+									</td>
+									<td>
+										@Address.Mobile
+									</td>
+									@if (Address.Active)
+									{
+										<td class="text-success">فعال</td>
+									}
+									else
+									{
+										<td class="text-danger">غیرفعال</td>
+									}
+									<td>
+										@if (Address.Active)
+										{
+											<a title="تنظیم به عنوان غیرفعال" href="/Admin/Users/Addresses/Deactive/@Address.UserId/@Address.Id"><i class="bx bxs-toggle-right text-danger"></i></a>
+										}
+										else
+										{
+											<a title="تنظیم به عنوان فعال" href="/Admin/Users/Addresses/Active/@Address.UserId/@Address.Id"><i class="bx bxs-toggle-left text-success"></i></a>
+										}
+										<a title="ویرایش" href="/Admin/Users/Addresses/Edit/@Address.UserId/@Address.Id"><i class="bx bxs-edit-alt text-warning"></i></a>
+										<a title="حذف فیزیکی" href="/Admin/Users/Addresses/Delete/@Address.UserId/@Address.Id"><i class="bx bxs-trash text-danger"></i></a>
+									</td>
+								</tr>
+							}
+						}
+						else
+						{
+							<tr>
+								<td colspan="6" class="text-center">موردی برای نمایش وجود ندارد</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</section>

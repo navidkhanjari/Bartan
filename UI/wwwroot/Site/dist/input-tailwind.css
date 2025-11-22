@@ -1,0 +1,33 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base{
+    input[type=number]::-webkit-outer-spin-button,
+    input[type=number]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    input[type=number] {
+        -moz-appearance: textfield;
+    }
+
+}
+
+@layer components{
+    .product-tag {
+        background-color: rgb(210 239 154);
+        @apply rounded-2xl;
+    }
+
+    .price-tag {
+        @apply rounded-2xl bg-red-600 text-white;
+    }
+
+    .bg-surface {
+        --tw-bg-opacity: 1;
+        background-color: rgb(247 247 247 / var(--tw-bg-opacity));
+    }
+}
+   

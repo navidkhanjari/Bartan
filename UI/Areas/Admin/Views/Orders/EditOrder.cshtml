@@ -1,0 +1,113 @@
+﻿@model CoreLayer.ViewModels.Orders.EditOrderViewModel
+@{
+	ViewData["Title"] = "ویرایش سفارش";
+	ViewData["selected"] = "Orders_Add";
+}
+<section>
+	<div class="card">
+		<div class="card-content">
+			<div class="card-body">
+				<ul class="nav nav-tabs mb-2">
+					<li class="nav-item current">
+						<a class="nav-link d-flex align-items-center active">
+							<i class="bx bxs-receipt"></i><span class="d-none d-sm-block">صورتحساب</span>
+						</a>
+					</li>
+				</ul>
+				<div class="alert bg-rgba-warning alert-dismissible mb-2" role="alert">
+					<button type="button" class="close" data-dismiss="alert" aria-label="بستن">
+						<span aria-hidden="true">×</span>
+					</button>
+					<div class="d-flex align-items-center">
+						<i class="bx bx-error-circle"></i>
+						<span>
+							نام کاربری مشتری باید به صورت کامل دقیق و یکسان باشد!
+						</span>
+					</div>
+				</div>
+				<div class="tab-content">
+					<div class="tab-pane active fade show">
+						<form method="post">
+							<input type="hidden" asp-for="OrderId" />
+							<div class="row">
+								<div class="col-12 col-sm-6 col-lg-6">
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="UserName"></label>
+											<input asp-for="UserName" type="text" class="form-control text-right">
+											<div class="help-block">
+												<span asp-validation-for="UserName" class="text-danger"></span>
+											</div>
+										</div>
+									</div>
+
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="Sum"></label>
+											<input asp-for="Sum" type="text" class="form-control text-right">
+											<div class="help-block">
+												<span asp-validation-for="Sum" class="text-danger"></span>
+											</div>
+										</div>
+									</div>
+
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="TrackingCode"></label>
+											<input asp-for="TrackingCode" type="text" class="form-control text-right">
+											<div class="help-block">
+												<span asp-validation-for="TrackingCode" class="text-danger"></span>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<div class="col-12 col-sm-6 col-lg-6">
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="Type"></label>
+											<select asp-for="Type" class="form-control">
+												<option value="WaitConfirmed">در انتظار ثبت</option>
+												<option value="Confirmed">ثبت شده</option>
+												<option value="Collecting">در حال آماده سازی</option>
+												<option value="Sending">در حال ارسال</option>
+												<option value="Sent">تحویل داده شده</option>
+												<option value="Returned">بازگشت به فروشگاه</option>
+											</select>
+											<div class="help-block">
+												<span asp-validation-for="Type" class="text-danger"></span>
+											</div>
+										</div>
+									</div>
+
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="Finally"></label>
+											<select asp-for="Finally" class="form-control">
+												<option value="true">بله</option>
+												<option value="false">خیر</option>
+											</select>
+											<div class="help-block">
+												<span asp-validation-for="Finally" class="text-danger"></span>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<div class="col-12 d-flex flex-sm-row flex-column justify-content-end mt-1">
+									<button type="submit" class="btn btn-primary glow mb-1 mb-sm-0 mr-0 mr-sm-1">ذخیره</button>
+									<button onclick="history.back()" type="reset" class="btn btn-light">انصراف</button>
+								</div>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+@section Scripts
+{
+	<script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+	<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+}

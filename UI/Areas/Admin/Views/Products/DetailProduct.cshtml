@@ -1,0 +1,214 @@
+﻿@model DataLayer.Entities.Product.Product
+@using CoreLayer.Utilities
+@{
+	ViewData["Title"] = "جزییات محصول";
+	ViewData["selected"] = "Products_Index";
+}
+
+<form method="post" id="Remove" action="/Admin/Products/Remove/@Model.Id"></form>
+<form method="post" id="Restore" action="/Admin/Products/Restore/@Model.Id"></form>
+<form method="post" id="Delete" action="/Admin/Products/Delete/@Model.Id"></form>
+
+<section>
+	<div class="row">
+		<div class="col-12 col-sm-7">
+			<div class="media mb-2">
+				<a href="/Admin/ProductSubs/@Model.Id" class="btn btn-sm btn-info  mr-25">محصولات</a>
+				<a href="/Admin/ProductSubs/Add/@Model.Id" class="btn btn-sm btn-success  mr-25">افزودن محصول</a>
+				<a href="/Admin/Products/ImageGalleries/@Model.Id" class="btn btn-sm btn-primary  mr-25">گالری تصاویر</a>
+			</div>
+		</div>
+		<div class="col-12 col-sm-5 px-0 d-flex justify-content-end align-items-center px-1 mb-2">
+			@if (Model.Removed)
+			{
+				<a onclick="RestoreConfirm(this)" class="btn btn-sm btn-primary text-white mr-25">بازیابی <i class="bx bx-undo"></i></a>
+				<a onclick="DeleteConfirm(this)" class="btn btn-sm btn-light-danger text-white mr-25">حذف فیزیکی <i class="bx bxs-trash-alt"></i></a>
+			}
+			else
+			{
+				<a onclick="RemoveConfirm(this)" class="btn btn-sm btn-light-danger text-white  mr-25">حذف منطقی <i class="bx bx-trash-alt"></i></a>
+			}
+
+			<a href="/Admin/Products/Edit/@Model.Id" class="btn btn-sm btn-warning  mr-25">ویرایش <i class="bx bx-edit"></i></a>
+		</div>
+	</div>
+
+	<div class="card">
+		<div class="card-content">
+			<div class="card-body">
+				<div class="row">
+					<div class="col-12 col-md-6">
+						<table class="table table-borderless line-height-2">
+							<tbody>
+								<tr>
+									<td>دسته بندی محصول:</td>
+									<td>@Model.SubCategory.Category.Name - @Model.SubCategory.Name</td>
+								</tr>
+
+
+								<tr>
+									<td>تصویر محصول:</td>
+									<td>
+										<div class="avatar bg-rgba-primary p-25 mr-2 ml-0">
+											<img id="Selected-Image" class="img-fluid" src="@FilePath.ProductImagePath@Model.ImageName" height="70" width="70">
+										</div>
+									</td>
+								</tr>
+
+								<tr>
+									<td>نوع محصول:</td>
+									<td>@Model.ProductType.ToString().SyncProductTypeName()</td>
+								</tr>
+
+								<tr>
+									<td>توضیحات محصول:</td>
+									<td>@Html.Raw(Model.Description)</td>
+								</tr>
+
+								<tr>
+									<td>کد محصول:</td>
+									<td>@Model.Code</td>
+								</tr>
+
+								<tr>
+									<td>قیمت:</td>
+									<td>@Model.Price.ToString("#,0")</td>
+								</tr>
+
+								<tr>
+									<td>تخفیف:</td>
+									<td>
+										@if (Model.Off)
+										{
+											<i class='bx bx-checkbox-checked text-success'></i>
+										}
+										else
+										{
+											<i class='bx bxs-x-square text-danger'></i>
+										}
+									</td>
+								</tr>
+
+								<tr>
+									<td>قیمت با محاسبه تخفیف:</td>
+									<td>@Model.OffPrice.ToString("#,0")</td>
+								</tr>
+
+								<tr>
+									<td>فروش ویژه:</td>
+									<td>
+										@if (Model.SpecialSell)
+										{
+											<i class='bx bx-checkbox-checked text-success'></i>
+										}
+										else
+										{
+											<i class='bx bxs-x-square text-danger'></i>
+										}
+									</td>
+								</tr>
+
+								<tr>
+									<td>بازدید:</td>
+									<td>
+										@Model.Visit
+									</td>
+								</tr>
+
+								<tr>
+									<td>تعداد فروش:</td>
+									<td>@Model.SellCount</td>
+								</tr>
+
+								<tr>
+									<td>MetaTitle:</td>
+									<td>@Model.MetaTitle</td>
+								</tr>
+
+								<tr>
+									<td>MetaDescription:</td>
+									<td>@Model.MetaDescription</td>
+								</tr>
+
+								<tr>
+									<td>MetaKeyWords:</td>
+									<td>@Model.MetaKeyWords</td>
+								</tr>
+
+								<tr>
+									<td>تاریخ ایجاد:</td>
+									<td>@Model.CreatedDate.ToShamsi()</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+@section Scripts {
+	<script>
+		function DeleteConfirm(event) {
+			Swal.fire({
+				title: 'آیااطمینان دارید؟',
+				text: 'درصورت حذف امکان بازگشت این آیتم وجود ندارد',
+				icon: "info",
+				showCancelButton: true,
+				cancelButtonText: 'خیر',
+				canceButtonClass: 'btn btn-danger',
+				showConfirButton: true,
+				confirmButtonText: 'بله',
+				confirmButtonClass: 'btn btn-success'
+			}).then((result) => {
+				if (result.value) {
+					$("#Delete").submit();
+				}
+			});
+
+			return false;
+		}
+
+		function RemoveConfirm(event) {
+			Swal.fire({
+				title: 'آیااطمینان دارید؟',
+				text: 'درصورت حذف این آیتم به سطل زباله انتقال میابد',
+				icon: "info",
+				showCancelButton: true,
+				cancelButtonText: 'خیر',
+				canceButtonClass: 'btn btn-danger',
+				showConfirButton: true,
+				confirmButtonText: 'بله',
+				confirmButtonClass: 'btn btn-success'
+			}).then((result) => {
+				if (result.value) {
+					$("#Remove").submit();
+				}
+			});
+
+			return false;
+		}
+
+		function RestoreConfirm(event) {
+			Swal.fire({
+				title: 'آیااطمینان دارید؟',
+				text: 'بازیابی محصول',
+				icon: "info",
+				showCancelButton: true,
+				cancelButtonText: 'خیر',
+				canceButtonClass: 'btn btn-danger',
+				showConfirButton: true,
+				confirmButtonText: 'بله',
+				confirmButtonClass: 'btn btn-success'
+			}).then((result) => {
+				if (result.value) {
+					$("#Restore").submit();
+				}
+			});
+
+			return false;
+		}
+
+	</script>
+}

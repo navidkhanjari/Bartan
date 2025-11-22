@@ -1,0 +1,349 @@
+﻿@model CoreLayer.ViewModels.Orders.CheckoutsDetailViewModel
+@inject CoreLayer.Services.Orders.IOrderService IOrderService;
+@using CoreLayer.Utilities;
+@{
+	Layout = "_Layout";
+	ViewData["Title"] = "ثبت سفارش";
+}
+@section Header {
+	@await Component.InvokeAsync("Header")
+}
+
+@section Header {
+	@await Component.InvokeAsync("Header", new { showBreadcrumb = true, pageName = "پنل کاربری" })
+}
+
+@section Footer {
+	@await Component.InvokeAsync("Footer")
+}
+<section class="bg-half bg-light d-table w-100">
+	<div class="container">
+		<div class="row justify-content-center">
+			<div class="col-lg-12 text-center">
+				<div class="page-next-level">
+					<h4 class="title"> @ViewData["Title"]</h4>
+					<div class="page-next">
+						<nav aria-label="breadcrumb" class="d-inline-block">
+							<ul class="breadcrumb bg-white rounded shadow mb-0">
+								<li class="breadcrumb-item"><a href="\">ناک</a></li>
+								<li class="breadcrumb-item"><a href="\products">فروشگاه </a></li>
+								<li class="breadcrumb-item active" aria-current="page">@ViewData["Title"]</li>
+							</ul>
+						</nav>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="section">
+	<div class="container">
+		<div class="row">
+			@if (Model != null)
+			{
+
+				<div class="col-lg-7 col-md-6">
+					<div class="d-flex align-items-center mb-4 mt-4 justify-content-between">
+						@if (Model.ActiveAddress)
+						{
+							<h5 class="mb-0">به آدرس دیگری ارسال شود؟</h5>
+						}
+						else
+						{
+							<h5 class="mb-0">افزودن آدرس :</h5>
+						}
+						<a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#AddAddress" class="text-primary h5 mb-0"><i class="uil uil-edit align-middle"></i></a>
+					</div>
+					@if (Model.ActiveAddress)
+					{
+						<h6 class="text-muted mb-0">آدرس فعلی شما:</h6>
+						<div class="pt-4 border-top">
+							<p class="h6">@Model.FullName</p>
+							<p class="h6 text-muted">@Model.Shire، @Model.City</p>
+							<p class="h6 text-muted">آدرس: @Model.Detail</p>
+							<p class="h6 text-muted">کد پستی: @Model.PostalCode</p>
+							<p class="h6 text-muted mb-3"> شماره موبایل: @Model.Mobile</p>
+						</div>
+					}
+					else
+					{
+						<h6 class="text-muted mb-2">لطفا یک آدرس جهت ارسال وارد نمایید!</h6>
+					}
+
+
+					<div class="rounded shadow-lg p-4">
+						<div class="mb-3">
+							<div class="p-2">
+								<div class="subcribe-form">
+									<form id="applyDiscountCode" action="/checkouts/applyDiscountCode" method="post">
+										<input name="OrderId" value="@Model.OrderId" type="hidden">
+										<input name="UserName" value="@(User.Identity.Name)" type="hidden">
+
+										<input name="DiscountCode" id="DiscountCode" class="form-control rounded-pill shadow" required placeholder="کد تخفیف">
+										<button id="applyDiscountCode-btn" class="btn btn-pills btn-soft-primary ">ثبت کد تخفیف</button>
+									</form>
+								</div>
+							</div>
+						</div>
+
+						<div>
+							<label class="form-label">توضیحات </label>
+							<textarea id="checkout-description" rows="4" class="form-control" placeholder="میتوانید توضیحاتی برای سفارش خود وارد نمایید :"></textarea>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-lg-5 col-md-6 mt-4 mt-sm-0 pt-2 pt-sm-0">
+					<div class="rounded shadow-lg p-4 sticky-bar">
+						<div class="d-flex mb-4 justify-content-between">
+							<a href="/basket" class="text-muted h6">نمایش جزئیات</a>
+						</div>
+						<form id="checkout-submit" method="post">
+							<input type="hidden" id="Description" asp-for="Description" />
+							<input type="hidden" asp-for="OrderId" value="@Model.OrderId" />
+						<div class="table-responsive">
+							<table class="table table-center table-padding mb-0">
+								<tbody>
+									<tr>
+										<td class="h6">هزینه ارسال</td>
+										<td class="text-end fw-bold text-success">رایگان</td>
+									</tr>
+									@if (Model.UseDiscountCode)
+									{
+										<tr>
+											<td class="h6 border-0">مبلغ کل سفارش</td>
+											<td class="text-end fw-bold border-0">@Model.SumAndOffPrice.ToString("#,0") تومان</td>
+										</tr>
+									}
+									else
+									{
+										<tr>
+											<td class="h6 border-0">مبلغ کل سفارش</td>
+											<td class="text-end fw-bold border-0">@Model.Sum.ToString("#,0") تومان</td>
+										</tr>
+									}
+
+									@if (Model.UseDiscountCode)
+									{
+										<tr class="bg-light text-danger">
+											<td class="h6 border-0">تخفیف</td>
+											<td class="text-end fw-bold border-0">@Model.OffPrice.ToString("#,0") تومان</td>
+										</tr>
+									}
+									<tr class="bg-light">
+										<td class="h5 fw-bold">مبلغ قابل پرداخت </td>
+										<td class="text-end text-primary h4 fw-bold">@Model.Sum.ToString("#,0") تومان</td>
+									</tr>
+								</tbody>
+							</table>
+
+							<ul class="list-unstyled mt-4 mb-0">
+								<li>
+									<div class="custom-control custom-radio custom-control-inline">
+										<div class="form-check mb-0">
+											<input class="form-check-input" asp-for="ShippingType" checked="" type="radio" value="Tipax" id="banktransfer">
+											<label class="form-check-label" for="banktransfer">تیپاکس</label>
+										</div>
+									</div>
+								</li>
+
+								<li class="mt-3">
+									<div class="custom-control custom-radio custom-control-inline">
+										<div class="form-check mb-0">
+											<input class="form-check-input" asp-for="ShippingType" type="radio" value="Post" id="chequepay">
+											<label class="form-check-label" for="chequepay">پست</label>
+										</div>
+									</div>
+								</li>
+
+								<li class="mt-3">
+									<div class="custom-control custom-radio custom-control-inline">
+										<div class="form-check mb-0">
+											<input class="form-check-input" type="radio" asp-for="ShippingType" value="Other" id="cashdelivery">
+											<label class="form-check-label" for="cashdelivery">روش دیگری در نظر دارم (در توضیحات درج شود)</label>
+										</div>
+									</div>
+								</li>
+							</ul>
+
+							<div class="mt-4 pt-2">
+								<div class="d-grid">
+										@if (Model.ActiveAddress)
+										{
+											<button type="submit" class="btn btn-primary">ثبت و پرداخت</button>
+										}
+										else
+										{
+											<button type="button" data-bs-toggle="modal" data-bs-target="#AddAddress" class="btn btn-primary">ثبت و پرداخت</button>
+										}
+									</div>
+							</div>
+						</div>
+						</form>
+					</div>
+				</div>
+			}
+		</div>
+	</div>
+	@if (Model != null)
+	{
+		<div class="modal fade" id="AddAddress" tabindex="-1" style="display: none; padding-right: 17px;" aria-modal="true" role="dialog" aria-labelledby="AddAddressModalLabel" aria-hidden="true">
+			<div class="modal-dialog modal-dialog-centered">
+				<div class="modal-content rounded shadow border-0">
+					<div class="modal-header border-bottom">
+						<h5 class="modal-title" id="AddAddress-title">افزودن آدرس جدید </h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="بستن"></button>
+					</div>
+					<div class="modal-body">
+						<div class="bg-white p-3 rounded box-shadow">
+							<form id="add-address-form" class="p-4" action="/account/addAddress" method="post">
+								<input type="hidden" name="FromCheckouts" value="true" />
+								<input type="hidden" name="OrderId" value="@Model.OrderId" />
+
+								<div class="row">
+									<div class="col-lg-6">
+										<div class="mb-3">
+											<label class="form-label"> استان <i class="mdi mdi-map-marker-radius"></i></label>
+											<div class="form-icon position-relative">
+												<input type="text" class="form-control" placeholder="استان" id="shire-input" name="Shire" required>
+											</div>
+										</div>
+									</div>
+
+									<div class="col-lg-6">
+										<div class="mb-3">
+											<label class="form-label"> شهر <i class="mdi mdi-map-marker-radius-outline"></i></label>
+											<div class="form-icon position-relative">
+												<input type="text" class="form-control" placeholder="شهر" id="city-input" name="City" required>
+											</div>
+										</div>
+									</div>
+
+									<div class="col-lg-12">
+										<div class="mb-3">
+											<label class="form-label"> آدرس <i class="mdi mdi-map-marker-radius-outline"></i></label>
+											<div class="form-icon position-relative">
+												<textarea name="Detail" id="detail-input" rows="3" class="form-control" placeholder="آدرس"></textarea>
+											</div>
+										</div>
+									</div>
+
+									<div class="col-lg-6">
+										<div class="mb-3">
+											<label class="form-label"> کد پستی <i class="mdi mdi-map-marker-radius-outline"></i></label>
+											<div class="form-icon position-relative">
+												<input type="text" maxlength="10" class="form-control" placeholder="1000000000" id="postalcode-input" name="PostalCode" required>
+											</div>
+										</div>
+									</div>
+
+									<div class="col-lg-6">
+										<div class="mb-3">
+											<label class="form-label"> شماره موبایل <i class="mdi mdi-map-cellphone-text"></i></label>
+											<div class="form-icon position-relative">
+												<input type="text" maxlength="11" class="form-control" placeholder="0912xxxxxxx" id="mobile-input" name="Mobile" required>
+											</div>
+										</div>
+									</div>
+								</div>
+							</form>
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">بستن </button>
+						<button type="button" id="submit-btn" class="btn btn-primary">ذخیره تغییرات</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	}
+</section>
+
+@section Footer {
+	@await Component.InvokeAsync("Footer")
+}
+
+@section Scripts {
+	<script>
+		$("#checkout-submit").on("submit", function () {
+			$("#Description").val($("#checkout-description").val());
+		});
+
+		$("#applyDiscountCode-btn").on("click", function () {
+			const discount = $("#DiscountCode").val();
+			if(discount.trim() === "" || discount === null){
+
+				return;
+			}
+
+			return;
+
+			$("#applyDiscountCode").submit();
+		});
+
+		$("#submit-btn").click(function () {
+			var shire = $("#shire-input").val();
+			var city = $("#city-input").val();
+			var detail = $("#detail-input").val();
+			var postalcode = $("#postalcode-input").val();
+			var mobile = $("#mobile-input").val();
+
+			if (shire == "") {
+				alert("نام استان را وارد نمایید!");
+
+				$("#shire").focus();
+
+				return;
+			};
+
+			if (city == "") {
+				alert("نام شهر را وارد نمایید!");
+
+				$("#city").focus();
+
+				return;
+			};
+
+			if (detail == "") {
+				alert("آدرس را وارد نمایید!");
+
+				$("#detail").focus();
+
+				return;
+			};
+
+			if (postalcode == "") {
+				alert("کد پستی را وارد نمایید!");
+
+				$("#postalcode").focus();
+
+				return;
+			} else if (postalcode.length != 10) {
+				alert("کد پستی معتبر وارد نمایید!");
+
+				$("#postalcode").focus();
+
+				return;
+			};
+
+			if (mobile == "") {
+				alert("شماره موبایل را وارد نمایید!");
+
+				$("#mobile").focus();
+
+				return;
+			} else if (mobile.startsWith("09") == false) {
+				alert("شماره موبایل معتبر وارد نمایید!");
+
+				$("#mobile").focus();
+
+				return;
+			};
+
+			$("#add-address-form").submit();
+		});
+
+	</script>
+
+}

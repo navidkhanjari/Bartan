@@ -1,0 +1,447 @@
+﻿@model CoreLayer.ViewModels.Product.EditProductViewModel
+@using CoreLayer.Utilities
+@{
+	ViewData["Title"] = "ویرایش محصول";
+	ViewData["selected"] = "Products_Add";
+}
+
+<section>
+	<div class="card">
+		<div class="card-content">
+			<div class="card-body">
+				<ul class="nav nav-tabs mb-2" role="tablist">
+					<li class="nav-item current">
+						<a class="nav-link d-flex align-items-center active">
+							<i class="bx bxs-t-shirt mr-25"></i><span class="d-none d-sm-block">محصول</span>
+						</a>
+					</li>
+				</ul>
+				<div class="tab-content">
+					<div class="tab-pane active">
+						<form method="post" enctype="multipart/form-data">
+							<div class="row">
+								<div class="card-title-details d-flex align-items-center mb-1 ml-1">
+									<div class="avatar bg-rgba-primary p-25 mr-2 ml-0">
+										<img id="Selected-Image" class="img-fluid" src="@FilePath.ProductImagePath@Model.ImageName" height="70" width="70">
+									</div>
+									<div class="mt-n25">
+										<h5>تصویر محصول</h5>
+										<div class="card-subtitle">درصورت وارد کردن تصویر جدید تصویر فعلی حذف میشود</div>
+									</div>
+								</div>
+
+								<div class="card-title-details d-flex align-items-center mb-1 ml-1">
+									<div class="avatar bg-rgba-primary p-25 mr-2 ml-0">
+										<img id="Selected-Image2" class="img-fluid" src="@FilePath.ProductImagePath@Model.ImageName2" height="70" width="70">
+									</div>
+									<div class="mt-n25">
+										<h5>تصویر 2 محصول</h5>
+										<div class="card-subtitle">درصورت وارد کردن تصویر جدید تصویر فعلی حذف میشود</div>
+									</div>
+								</div>
+
+								<div class="col-12 col-md-12 mb-1">
+									<fieldset>
+										<div class="input-group">
+											<div class="custom-file">
+												<input asp-for="NewImage" type="file" class="custom-file-input">
+												<label class="custom-file-label">انتخاب تصویر محصول</label>
+											</div>
+										</div>
+									</fieldset>
+									<div class="help-block">
+										<span asp-validation-for="NewImage" class="text-danger"></span>
+									</div>
+								</div>
+
+								<div class="col-12 col-md-12 mb-1">
+									<fieldset>
+										<div class="input-group">
+											<div class="custom-file">
+												<input asp-for="NewImage2" type="file" class="custom-file-input">
+												<label class="custom-file-label">انتخاب تصویر 2 محصول</label>
+											</div>
+										</div>
+									</fieldset>
+									<div class="help-block">
+										<span asp-validation-for="NewImage2" class="text-danger"></span>
+									</div>
+								</div>
+
+								<div class="col-12 col-sm-6 col-lg-3">
+									<label for="users-list-status">دسته بندی</label>
+									<fieldset class="form-group">
+										<select disabled id="CategoryId" class="form-control">
+											<option disabled selected value="@Model.CategoryId">@Model.CategoryName</option>
+										</select>
+									</fieldset>
+								</div>
+
+								<div class="col-12 col-sm-6 col-lg-3">
+									<label for="users-list-status">زیر دسته</label>
+									<fieldset class="form-group">
+										<select disabled class="form-control">
+											<option selected value="@Model.SubCategoryId">@Model.SubCategoryName</option>
+										</select>
+									</fieldset>
+								</div>
+
+								<div class="col-12 col-sm-6 col-lg-6">
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="Title"></label>
+											<input asp-for="Title" type="text" class="form-control text-left">
+											<div class="help-block">
+												<span asp-validation-for="Title" class="text-danger"></span>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<div class="col-6 col-sm-6 col-lg-6">
+									<label asp-for="ProductType"></label>
+									<fieldset class="form-group">
+										<select asp-for="ProductType" class="form-control">
+											<option value="Dress">پوشاک (نیم تنه ، لگ و ..)</option>
+											<option value="Shoes">کفش</option>
+											<option value="Accessories">اکسسوری</option>
+										</select>
+									</fieldset>
+								</div>
+
+								<div class="col-6 col-sm-6 col-lg-6">
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="Slug"></label>
+											<input asp-for="Slug" type="text" class="form-control text-left">
+											<div class="help-block">
+												<span asp-validation-for="Slug" class="text-danger"></span>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<div class="col-12 col-sm-12 col-lg-12">
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="ShortDescription"></label>
+											<textarea asp-for="ShortDescription" id="ckEditor4-1" type="text" class="form-control text-left"></textarea>
+											<div class="help-block">
+												<span asp-validation-for="ShortDescription" class="text-danger"></span>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<div class="col-12 col-sm-12 col-lg-12">
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="Description"></label>
+											<textarea asp-for="Description" id="ckEditor4" type="text" class="form-control text-left"></textarea>
+											<div class="help-block">
+												<span asp-validation-for="Description" class="text-danger"></span>
+											</div>
+										</div>
+									</div>
+								</div>
+
+
+								<div class="col-12 col-sm-12 col-lg-12">
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="Features"></label>
+											<textarea asp-for="Features" id="ckEditor4-2" type="text" class="form-control text-left"></textarea>
+											<div class="help-block">
+												<span asp-validation-for="Features" class="text-danger"></span>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<div class="col-12 col-sm-6 col-lg-6">
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="Code"></label>
+											<input asp-for="Code" type="text" class="form-control text-right">
+											<div class="help-block">
+												<span asp-validation-for="Code" class="text-danger"></span>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<div class="col-12 col-sm-6 col-lg-6">
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="Price"></label>
+											<input asp-for="Price" type="text" class="form-control text-right">
+											<div id="PriceConvert" class="help-block">
+												<span asp-validation-for="Price" class="text-danger"></span>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<div class="col-12 col-sm-6 col-lg-6">
+									<label asp-for="Off"></label>
+									<fieldset class="form-group">
+										<select asp-for="Off" class="form-control">
+											<option value="false">خیر</option>
+											<option value="true">بله</option>
+										</select>
+									</fieldset>
+								</div>
+
+								<div class="col-12 col-sm-6 col-lg-6">
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="OffPrice"></label>
+											<input asp-for="OffPrice" type="text" class="form-control text-right" disabled>
+											<div id="OffPriceConvert" class="help-block">
+												<span asp-validation-for="Price" class="text-danger"></span>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<div class="col-12 col-sm-6 col-lg-6">
+									<label asp-for="SpecialSell"></label>
+									<fieldset class="form-group">
+										<select asp-for="SpecialSell" class="form-control">
+											<option value="false">خیر</option>
+											<option value="true">بله</option>
+										</select>
+									</fieldset>
+								</div>
+
+								<div class="col-12 col-sm-6 col-lg-6">
+									<label asp-for="Available"></label>
+									<fieldset class="form-group">
+										<select asp-for="Available" class="form-control">
+											<option value="false">به اتمام رسید است</option>
+											<option value="true">موجود است</option>
+										</select>
+									</fieldset>
+								</div>
+
+								<div class="col-12 col-sm-6 col-lg-6">
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="MetaTitle"></label>
+											<input asp-for="MetaTitle" type="text" class="form-control text-left">
+											<div class="help-block">
+												<span asp-validation-for="MetaTitle" class="text-danger"></span>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<div class="col-12 col-sm-6 col-lg-6">
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="MetaDescription"></label>
+											<input asp-for="MetaDescription" type="text" class="form-control text-left">
+											<div class="help-block">
+												<span asp-validation-for="MetaDescription" class="text-danger"></span>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<div class="col-12 col-sm-6 col-lg-6">
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="MetaKeyWords"></label>
+											<input asp-for="MetaKeyWords" type="text" class="form-control text-left">
+											<div class="help-block">
+												<span asp-validation-for="MetaKeyWords" class="text-danger"></span>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<div class="col-12 d-flex flex-sm-row flex-column justify-content-end mt-1">
+									<button type="submit" class="btn btn-primary glow mb-1 mb-sm-0 mr-0 mr-sm-1">ذخیره</button>
+									<button onclick="history.back()" type="reset" class="btn btn-light">انصراف</button>
+								</div>
+							</div>
+						</form>
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+
+@section Scripts
+{
+	<script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+	<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+	<script src="~/Admin/CustomJs/Wordifyfa/wordifyfa.min.js"></script>
+	<script src="~/admin/customjs/custom.js"></script>
+
+	<script>
+		$("#CategoryId").on('change', function (e) {
+			var GetId = $('#CategoryId').val();
+
+			$.ajax({
+				type: 'post',
+				url: '@Url.Action("GetSubCategories", "Admin")',
+				data: { CategoryId: GetId },
+				success: function (result) {
+					if (result.status == "success") {
+						$('#SubCategoryId').empty();
+
+						$('#SubCategoryId').append($("<option></option>")
+							.val("0").html("انتخاب کنید"));
+
+
+						$.each(result.fillSubCategories, function (i) {
+							$('#SubCategoryId').append($("<option></option>")
+								.val(result.fillSubCategories[i].id).html(result.fillSubCategories[i].name));
+						});
+
+					}
+				}
+			});
+		});
+
+		$(window).on('load', function () {
+			if ($("#Off").val() == "true") {
+				$("#OffPrice").removeAttr('disabled');
+			}
+
+			var PriceValue = $("#Price").val();
+			var OffPriceValue = $("#OffPrice").val();
+
+			var Price = separate(PriceValue);
+			$("#Price").val(Price);
+
+			var OffPrice = separate(OffPriceValue);
+			$("#OffPrice").val(OffPrice);
+		});
+
+
+		$("#Off").on("change", function () {
+
+			var value = $("#Off").val();
+
+			$("#OffPrice").attr('disabled', 'disabled');
+
+			if (value == "true") {
+				$("#OffPrice").removeAttr('disabled');
+				$("#OffPrice").prop("required", true);
+			}
+			else {
+				$("#word-offprice").remove();
+				$("#OffPrice").attr('disabled', 'disabled');
+				$("#OffPrice").val(0);
+				$("#OffPrice").prop("required", false);
+			}
+		});
+
+		if ($("#Off").val() == "true") {
+			var value = $("#OffPrice").val();
+
+			if (value == "null") {
+				$("form").submit(function (e) {
+					return false;
+				});
+			}
+		}
+
+		$("#Price").keyup(function () {
+
+			var value = $("#Price").val();
+
+			var convert = wordifyfa(value);
+
+			if ($("#word-price").val() != "null") {
+				$("#word-price").remove();
+			}
+
+			$("#PriceConvert").append($("<span id='word-price' class='text-secondry'></span>").val(convert).html(convert));
+
+			var seperatevalue = separate(value);
+
+			$("#Price").val(seperatevalue);
+		});
+
+		$("#OffPrice").keyup(function () {
+
+			var value = $("#OffPrice").val();
+
+			var convert = wordifyfa(value);
+
+			if ($("#word-offprice").val() != "null") {
+				$("#word-offprice").remove();
+			}
+
+			$("#OffPriceConvert").append($("<span id='word-offprice' class='text-secondry'></span>").val(convert).html(convert));
+
+			var seperatevalue = separate(value);
+			$("#OffPrice").val(seperatevalue);
+		});
+
+		function readURL(input) {
+			if (input.files && input.files[0]) {
+				var reader = new FileReader();
+
+				reader.onload = function (e) {
+					$('#Selected-Image').attr('src', e.target.result);
+				}
+
+				reader.readAsDataURL(input.files[0]);
+			}
+		}
+
+		$("#NewImage").change(function () {
+			readURL(this);
+		});
+
+
+
+		function readURL2(input) {
+			if (input.files && input.files[0]) {
+				var reader = new FileReader();
+
+				reader.onload = function (e) {
+					$('#Selected-Image2').attr('src', e.target.result);
+				}
+
+				reader.readAsDataURL(input.files[0]);
+			}
+		}
+
+		$("#NewImage2").change(function () {
+			readURL2(this);
+		});
+
+
+		function separate(Number) {
+			Number += '';
+			Number = Number.replace(',', '');
+			x = Number.split('.');
+			y = x[0];
+			z = x.length > 1 ? '.' + x[1] : '';
+			var rgx = /(\d+)(\d{3})/;
+			while (rgx.test(y))
+				y = y.replace(rgx, '$1' + ',' + '$2');
+			return y + z;
+		}
+
+		$("form").submit(function () {
+			var PriceValue = $("#Price").val();
+			var OffPriceValue = $("#OffPrice").val();
+
+			var PriceNormalValue = PriceValue.replace(/,\s?/g, "");
+			var OffPriceNormalValue = OffPriceValue.replace(/,\s?/g, "");
+
+			$("#Price").val(PriceNormalValue);
+			$("#OffPrice").val(OffPriceNormalValue);
+		});
+
+	</script>
+}

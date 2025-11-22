@@ -1,0 +1,54 @@
+﻿@model ICollection<DataLayer.Entities.Categories.SubCategory>
+@{
+	ViewData["Title"] = "لیست زیر دسته بندی ها";
+	ViewData["selected"] = "Categories_Index";
+}
+
+<a href="/Admin/SubCategories/Add/@ViewBag.CategoryId" class="btn btn-success mb-2"> افزودن زیر دسته جدید <i class="bx bx-list-plus"></i></a>
+<a href="/Admin/Categories" class="btn btn-info mb-2">
+	بازگشت <i class="bx bx-undo"></i>
+</a>
+
+<section>
+	<div class="card">
+		<div class="table-responsive">
+			<div class="dataTables_wrapper no-footer">
+				<table class="table mb-0 table-striped table-hover no-footer">
+					<thead class="thead-dark">
+						<tr role="row">
+							<th>نام</th>
+							<th>تعداد محصولات</th>
+							<th>عملیات</th>
+						</tr>
+					</thead>
+					<tbody>
+						@if (Model != null && Model.Count > 0)
+						{
+							@foreach (var SubCategories in Model)
+							{
+								<tr role="row" class="odd">
+									<td>
+										@SubCategories.Name
+									</td>
+									<td>
+										@SubCategories.Products.Count
+									</td>
+									<td>
+										<a title="ویرایش" href="/Admin/SubCategories/Edit/@SubCategories.Id"><i class="bx bxs-edit-alt text-warning"></i></a>
+										<a title="جزییات" href="/Admin/SubCategories/Detail/@SubCategories.Id"><i class="bx bx-detail text-secondary"></i></a>
+									</td>
+								</tr>
+							}
+						}
+						else
+						{
+							<tr>
+								<td colspan="3" class="text-center">موردی برای نمایش وجود ندارد</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</section>

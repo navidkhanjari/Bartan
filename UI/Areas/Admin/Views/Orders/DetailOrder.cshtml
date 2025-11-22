@@ -1,0 +1,287 @@
+﻿@model DataLayer.Entities.Orders.Order
+@using CoreLayer.Utilities
+@using CoreLayer.Utilities.Security
+@{
+	ViewData["Title"] = "جزئیات سفارش";
+	ViewData["selected"] = "Orders_Index";
+}
+<form method="post" id="Delete" action="/Admin/Orders/Delete/@Model.Id"></form>
+
+<form method="post" id="ChangeOrderTypeToConfirmed" action="/Admin/Orders/ChangeOrderType/@Model.Id" hidden>
+	<input name="Type" value="Confirmed" />
+</form>
+<form method="post" id="ChangeOrderTypeToCollecting" action="/Admin/Orders/ChangeOrderType/@Model.Id" hidden>
+	<input name="Type" value="Collecting" />
+</form>
+<form method="post" id="ChangeOrderTypeToSending" action="/Admin/Orders/ChangeOrderType/@Model.Id" hidden>
+	<input name="Type" value="Sending" />
+</form>
+<form method="post" id="ChangeOrderTypeToSent" action="/Admin/Orders/ChangeOrderType/@Model.Id" hidden>
+	<input name="Type" value="Sent" />
+</form>
+<form method="post" id="ChangeOrderTypeToReturned" action="/Admin/Orders/ChangeOrderType/@Model.Id" hidden>
+	<input name="Type" value="Returned" />
+</form>
+
+<section>
+	<div class="row">
+		<div class="col-3 px-0 d-flex justify-content-start align-items-center px-1 mb-2">
+			@if (Model.Finally)
+			{
+				@switch (Model.Type)
+				{
+					case DataLayer.Entities.Orders.OrderType.WaitConfirmed:
+						<a onclick="ChangeOrderTypeToConfirmed(this)" class="btn btn-sm btn-success text-white mr-25">ثبت سفارش (Sms)<i class="bx bx-check-double"></i></a>
+						break;
+					case DataLayer.Entities.Orders.OrderType.Confirmed:
+						<a onclick="ChangeOrderTypeToCollecting(this)" class="btn btn-sm btn-success text-white mr-25">در حال آماده سازی (Sms)<i class="bx bxs-package"></i></a>
+						break;
+					case DataLayer.Entities.Orders.OrderType.Collecting:
+						<a onclick="ChangeOrderTypeToSending(this)" class="btn btn-sm btn-success text-white mr-25">در حال ارسال (Sms) - کد پیگیری درج شود<i class="bx bxs-truck"></i></a>
+						break;
+					case DataLayer.Entities.Orders.OrderType.Sending:
+						<a onclick="ChangeOrderTypeToSent(this)" class="btn btn-sm btn-success text-white mr-25">تحویل داده شده <i class="bx bxl-shopify"></i></a>
+						break;
+					case DataLayer.Entities.Orders.OrderType.Sent:
+						<a onclick="ChangeOrderTypeToReturned(this)" class="btn btn-sm btn-danger text-white mr-25">بازگشت به فروشگاه <i class="bx bxl-shopify"></i></a>
+						break;
+				}
+			}
+			else
+			{
+
+			}
+		</div>
+		<div class="col-9 px-0 d-flex justify-content-end align-items-center px-1 mb-2">
+			
+			<a href="/AddressPDF/@Model.UserId" class="btn btn-sm btn-primary  mr-25">چاپ آدرس <i class="bx bx-notepad"></i></a>
+			<a href="/OrdersPDF/@Model.Id" class="btn btn-sm btn-primary  mr-25">چاپ فاکتور <i class='bx bx-printer'></i></a>
+			<a href="/Admin/OrderDetails/@Model.Id" class="btn btn-sm btn-info text-white mr-25">مشاهده اقلام <i class="bx bx-cart"></i></a>
+
+			<a onclick="DeleteConfirm(this)" class="btn btn-sm btn-light-danger text-white mr-25">حذف فیزیکی <i class="bx bxs-trash-alt"></i></a>
+			<a href="/Admin/Orders/Edit/@Model.Id" class="btn btn-sm btn-warning  mr-25">ویرایش <i class="bx bx-edit"></i></a>
+		</div>
+	</div>
+	<div class="card">
+		<div class="card-content">
+			<div class="card-body">
+				<div class="row">
+					<div class="col-12 col-md-12">
+						<table class="table table-borderless line-height-1">
+							<tbody>
+								<tr>
+									<td>نام و نام خانوادگی مشتری:</td>
+									<td>
+										@if (Model.User.Name != null && Model.User.Family != null)
+										{
+											<span>@Model.User.Name @Model.User.Family</span>
+										}
+									</td>
+								</tr>
+								<tr>
+									<td>شماره:</td>
+									<td>@Model.User.Mobile</td>
+								</tr>
+								<tr>
+									<td>وضعیت:</td>
+									@if (Model.Finally)
+									{
+										@switch (Model.Type)
+										{
+											case DataLayer.Entities.Orders.OrderType.WaitConfirmed:
+												<td>
+													<span class="badge badge-light-warning users-view-status">در انتظار ثبت</span>
+												</td>
+												break;
+											case DataLayer.Entities.Orders.OrderType.Confirmed:
+												<td>
+													<span class="badge badge-light-info users-view-status">ثبت شده</span>
+												</td>
+												break;
+											case DataLayer.Entities.Orders.OrderType.Collecting:
+												<td>
+													<span class="badge badge-light-info users-view-status">در حال آماده سازی</span>
+												</td>
+												break;
+											case DataLayer.Entities.Orders.OrderType.Sending:
+												<td>
+													<span class="badge badge-light-info users-view-status">در حال ارسال</span>
+												</td>
+												break;
+											case DataLayer.Entities.Orders.OrderType.Sent:
+												<td>
+													<span class="badge badge-light-info users-view-status">تحویل داده شده</span>
+												</td>
+												break;
+											case DataLayer.Entities.Orders.OrderType.Returned:
+												<td>
+													<span class="badge badge-light-danger users-view-status">بازگشت به فروشگاه</span>
+												</td>
+												break;
+										}
+									}
+									else
+									{
+										<td>
+											<span class="badge badge-light-danger users-view-status">در انتظار پرداخت</span>
+										</td>
+									}
+								</tr>
+								<tr>
+									<td>نوع ارسال:</td>
+									<td>@Model.ShippingType.ToString().SyncShippingTypeName()</td>
+								</tr>
+								<tr>
+									<td class="text-danger">کد پیگیری:</td>
+									<td>@Model.TrackingCode</td>
+								</tr>
+
+								<tr>
+									<td>توضیحات سفارش:</td>
+									<td>@Model.Description</td>
+								</tr>
+
+								<tr>
+									<td>تاریخ ثبت:</td>
+									<td>
+										@Model.CreatedDate.ToShamsi()
+									</td>
+								</tr>
+								<tr>
+									<td>مجموع:</td>
+									<td>
+										@Model.Sum.ToString("#,0") تومان
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+@section Scripts {
+	<script>
+		function DeleteConfirm(event) {
+			Swal.fire({
+				title: 'آیااطمینان دارید؟',
+				text: 'درصورت حذف امکان بازگشت این آیتم وجود ندارد',
+				icon: "info",
+				showCancelButton: true,
+				cancelButtonText: 'خیر',
+				canceButtonClass: 'btn btn-danger',
+				showConfirButton: true,
+				confirmButtonText: 'بله',
+				confirmButtonClass: 'btn btn-success'
+			}).then((result) => {
+				if (result.value) {
+					$("#Delete").submit();
+				}
+			});
+
+			return false;
+		}
+
+		function ChangeOrderTypeToConfirmed(event) {
+			Swal.fire({
+				title: 'آیا از تغییر وضعیت سفارش اطمینان دارید؟',
+				text: 'ثبت سفارش',
+				icon: "info",
+				showCancelButton: true,
+				cancelButtonText: 'خیر',
+				canceButtonClass: 'btn btn-danger',
+				showConfirButton: true,
+				confirmButtonText: 'بله',
+				confirmButtonClass: 'btn btn-success'
+			}).then((result) => {
+				if (result.value) {
+					$("#ChangeOrderTypeToConfirmed").submit();
+				}
+			});
+
+			return false;
+		}
+
+		function ChangeOrderTypeToCollecting(event) {
+			Swal.fire({
+				title: 'آیا از تغییر وضعیت سفارش اطمینان دارید؟',
+				text: 'در حال آماده سازی',
+				icon: "info",
+				showCancelButton: true,
+				cancelButtonText: 'خیر',
+				canceButtonClass: 'btn btn-danger',
+				showConfirButton: true,
+				confirmButtonText: 'بله',
+				confirmButtonClass: 'btn btn-success'
+			}).then((result) => {
+				if (result.value) {
+					$("#ChangeOrderTypeToCollecting").submit();
+				}
+			});
+
+			return false;
+		}
+
+		function ChangeOrderTypeToSending(event) {
+			Swal.fire({
+				title: 'آیا از تغییر وضعیت سفارش اطمینان دارید؟',
+				text: 'در حال ارسال',
+				icon: "info",
+				showCancelButton: true,
+				cancelButtonText: 'خیر',
+				canceButtonClass: 'btn btn-danger',
+				showConfirButton: true,
+				confirmButtonText: 'بله',
+				confirmButtonClass: 'btn btn-success'
+			}).then((result) => {
+				if (result.value) {
+					$("#ChangeOrderTypeToSending").submit();
+				}
+			});
+
+			return false;
+		}
+
+		function ChangeOrderTypeToSent(event) {
+			Swal.fire({
+				title: 'آیا از تغییر وضعیت سفارش اطمینان دارید؟',
+				text: 'تحویل داده شد',
+				icon: "info",
+				showCancelButton: true,
+				cancelButtonText: 'خیر',
+				canceButtonClass: 'btn btn-danger',
+				showConfirButton: true,
+				confirmButtonText: 'بله',
+				confirmButtonClass: 'btn btn-success'
+			}).then((result) => {
+				if (result.value) {
+					$("#ChangeOrderTypeToSent").submit();
+				}
+			});
+
+			return false;
+		}
+
+		function ChangeOrderTypeToReturned(event) {
+			Swal.fire({
+				title: 'آیا از تغییر وضعیت سفارش اطمینان دارید؟',
+				text: 'بازگشت به فروشگاه',
+				icon: "info",
+				showCancelButton: true,
+				cancelButtonText: 'خیر',
+				canceButtonClass: 'btn btn-danger',
+				showConfirButton: true,
+				confirmButtonText: 'بله',
+				confirmButtonClass: 'btn btn-success'
+			}).then((result) => {
+				if (result.value) {
+					$("#ChangeOrderTypeToReturned").submit();
+				}
+			});
+
+			return false;
+		}
+	</script>
+}

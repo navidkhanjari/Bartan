@@ -1,0 +1,160 @@
+﻿@model CoreLayer.ViewModels.Account.AccountInformationViewModel
+
+@{
+	ViewData["Title"] = "داشبورد";
+	ViewData["selected"] = "Dashbord";
+}
+@section Header {
+    @await Component.InvokeAsync("Header", new { showBreadcrumb = true, pageName = "پنل کاربری" })
+}
+
+<div class="filter-item text-content w-full active">
+    <div class="overview grid sm:grid-cols-3 gap-5">
+        <div class="overview-item flex items-center justify-between p-5 border border-line rounded-lg box-shadow-xs">
+            <div class="counter">
+                <span class="text-secondary">در حال ارسال</span>
+                <h5 class="heading5 mt-1">۴</h5>
+            </div>
+            <span class="ph ph-hourglass-medium text-4xl"></span>
+        </div>
+        <div class="overview-item flex items-center justify-between p-5 border border-line rounded-lg box-shadow-xs">
+            <div class="counter">
+                <span class="text-secondary">سفارشات کنسلی</span>
+                <h5 class="heading5 mt-1">۱۲</h5>
+            </div>
+            <span class="ph ph-receipt-x text-4xl"></span>
+        </div>
+        <div class="overview-item flex items-center justify-between p-5 border border-line rounded-lg box-shadow-xs">
+            <div class="counter">
+                <span class="text-secondary">مجموع تمام سفارشات</span>
+                <h5 class="heading5 mt-1">۱۲۲</h5>
+            </div>
+            <span class="ph ph-package text-4xl"></span>
+        </div>
+    </div>
+    <div class="recent_order pt-5 px-5 pb-2 mt-7 border border-line rounded-xl">
+        <h6 class="heading6">آخرین سفارشات</h6>
+        <div class="list overflow-x-auto w-full mt-5">
+            <table class="w-full max-[1400px]:w-[700px] max-md:w-[700px]">
+                <thead class="border-b border-line">
+                    <tr>
+                        <th scope="col" class="pb-3 text-right text-sm font-bold uppercase text-secondary whitespace-nowrap">شماره سفارش</th>
+                        <th scope="col" class="pb-3 text-right text-sm font-bold uppercase text-secondary whitespace-nowrap">محصول</th>
+                        <th scope="col" class="pb-3 text-right text-sm font-bold uppercase text-secondary whitespace-nowrap">قیمت</th>
+                        <th scope="col" class="pb-3 text-left text-sm font-bold uppercase text-secondary whitespace-nowrap">وضعیت</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="item duration-300 border-b border-line">
+                        <th scope="row" class="py-3 text-right">
+                            <strong class="text-title">۵۴۳۱۲۴۵۲</strong>
+                        </th>
+                        <td class="py-3">
+                            <a href="product-default.html" class="product flex items-center gap-3">
+                                <img src="~/Site/assests/images/product/fashion/1-1.png" alt="Contrasting sweatdress" class="flex-shrink-0 w-12 h-12 rounded">
+                                <div class="info flex flex-col">
+                                    <strong class="product_name text-button">لباس مجلسی</strong>
+                                    <span class="product_tag caption1 text-secondary">بانوان, لباس</span>
+                                </div>
+                            </a>
+                        </td>
+                        <td class="py-3 price">۴۵ تومان</td>
+                        <td class="py-3 text-left">
+                            <span class="tag px-4 py-1.5 rounded-full bg-opacity-10 bg-yellow text-yellow caption1 font-semibold">در حال ارسال</span>
+                        </td>
+                    </tr>
+                    <tr class="item duration-300 border-b border-line">
+                        <th scope="row" class="py-3 text-right">
+                            <strong class="text-title">۵۴۳۱۲۴۵۲</strong>
+                        </th>
+                        <td class="py-3">
+                            <a href="product-default.html" class="product flex items-center gap-3">
+                                <img src="~/Site/assests/images/product/fashion/2-1.png" alt="شلوار چرم مشکی" class="flex-shrink-0 w-12 h-12 rounded">
+                                <div class="info flex flex-col">
+                                    <strong class="product_name text-button">شلوار چرم مشکی</strong>
+                                    <span class="product_tag caption1 text-secondary">بانوان, لباس</span>
+                                </div>
+                            </a>
+                        </td>
+                        <td class="py-3 price">۴۵ تومان</td>
+                        <td class="py-3 text-left">
+                            <span class="tag px-4 py-1.5 rounded-full bg-opacity-10 bg-purple text-purple caption1 font-semibold">تحویل شده</span>
+                        </td>
+                    </tr>
+                    <tr class="item duration-300 border-b border-line">
+                        <th scope="row" class="py-3 text-right">
+                            <strong class="text-title">۵۴۳۱۲۴۵۲</strong>
+                        </th>
+                        <td class="py-3">
+                            <a href="product-default.html" class="product flex items-center gap-3">
+                                <img src="~/Site/assests/images/product/fashion/3-1.png" alt="V-neck knitted top" class="flex-shrink-0 w-12 h-12 rounded">
+                                <div class="info flex flex-col">
+                                    <strong class="product_name text-button">تاپ مجلسی</strong>
+                                    <span class="product_tag caption1 text-secondary">بانوان, لباس</span>
+                                </div>
+                            </a>
+                        </td>
+                        <td class="py-3 price">۴۵ تومان</td>
+                        <td class="py-3 text-left">
+                            <span class="tag px-4 py-1.5 rounded-full bg-opacity-10 bg-success text-success caption1 font-semibold">تکمیل</span>
+                        </td>
+                    </tr>
+                    <tr class="item duration-300 border-b border-line">
+                        <th scope="row" class="py-3 text-right">
+                            <strong class="text-title">۵۴۳۱۲۴۵۲</strong>
+                        </th>
+                        <td class="py-3">
+                            <a href="product-default.html" class="product flex items-center gap-3">
+                                <img src="~/Site/assests/images/product/fashion/4-1.png" alt="Contrasting sweatshirt" class="flex-shrink-0 w-12 h-12 rounded">
+                                <div class="info flex flex-col">
+                                    <strong class="product_name text-button">لباس مجلسی</strong>
+                                    <span class="product_tag caption1 text-secondary">بانوان, لباس</span>
+                                </div>
+                            </a>
+                        </td>
+                        <td class="py-3 price">۴۵ تومان</td>
+                        <td class="py-3 text-left">
+                            <span class="tag px-4 py-1.5 rounded-full bg-opacity-10 bg-yellow text-yellow caption1 font-semibold">در حال ارسال</span>
+                        </td>
+                    </tr>
+                    <tr class="item duration-300 border-b border-line">
+                        <th scope="row" class="py-3 text-right">
+                            <strong class="text-title">۵۴۳۱۲۴۵۲</strong>
+                        </th>
+                        <td class="py-3">
+                            <a href="product-default.html" class="product flex items-center gap-3">
+                                <img src="~/Site/assests/images/product/fashion/5-1.png" alt="شلوار چرم مشکی" class="flex-shrink-0 w-12 h-12 rounded">
+                                <div class="info flex flex-col">
+                                    <strong class="product_name text-button">شلوار چرم مشکی</strong>
+                                    <span class="product_tag caption1 text-secondary">بانوان, لباس</span>
+                                </div>
+                            </a>
+                        </td>
+                        <td class="py-3 price">۴۵ تومان</td>
+                        <td class="py-3 text-left">
+                            <span class="tag px-4 py-1.5 rounded-full bg-opacity-10 bg-purple text-purple caption1 font-semibold">تحویل شده</span>
+                        </td>
+                    </tr>
+                    <tr class="item duration-300">
+                        <th scope="row" class="py-3 text-right">
+                            <strong class="text-title">۵۴۳۱۲۴۵۲</strong>
+                        </th>
+                        <td class="py-3">
+                            <a href="product-default.html" class="product flex items-center gap-3">
+                                <img src="~/Site/assests/images/product/fashion/6-1.png" alt="V-neck knitted top" class="flex-shrink-0 w-12 h-12 rounded">
+                                <div class="info flex flex-col">
+                                    <strong class="product_name text-button">تاپ مجلسی</strong>
+                                    <span class="product_tag caption1 text-secondary">بانوان, لباس</span>
+                                </div>
+                            </a>
+                        </td>
+                        <td class="py-3 price">۴۵ تومان</td>
+                        <td class="py-3 text-left">
+                            <span class="tag px-4 py-1.5 rounded-full bg-opacity-10 bg-red text-red caption1 font-semibold">لغو شده</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

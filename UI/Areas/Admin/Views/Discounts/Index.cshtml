@@ -1,0 +1,164 @@
+﻿@model CoreLayer.ViewModels.Filter.DiscountFilterViewModel
+@inject CoreLayer.Services.Account.IAccountService IAccountService;
+@using CoreLayer.Utilities
+@{
+    ViewData["Title"] = "لیست کد های تخفیف";
+    ViewData["selected"] = "Discounts_Index";
+}
+<a href="/Admin/Discounts/Add" class="btn btn-success mb-2"> افزودن کد تخفیف جدید <i class="bx bx-plus"></i></a>
+<section>
+    <div class="users-list-filter px-1">
+        <form method="get">
+            <input type="hidden" asp-for="FindAll" id="FindAll" value="false" />
+
+            <div class="row border rounded py-2 mb-2">
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <label for="users-list-status">تعداد نمایش در هر صفحه</label>
+                    <fieldset class="form-group">
+                        <select asp-for="PageSize" class="form-control" id="PageSize">
+                            <option value="5">5</option>
+                            <option value="10">10</option>
+                            <option value="20">20</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                    </fieldset>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <label>کد تخفیف</label>
+                    <input type="text" class="form-control" asp-for="Code" />
+                </div>
+
+                <div class="col-12 col-sm-12 col-lg-6 d-flex align-items-center">
+                    <div class="col-4 col-sm-4 col-lg-4 d-flex align-items-center">
+                        <button id="empty" type="button" class="btn btn-warning btn-block glow users-list-clear mb-0 mt-75">خالی </button>
+                    </div>
+                    <div class="col-4 col-sm-4 col-lg-4 d-flex align-items-center">
+                        <button type="submit" id="SetFindAll" class="btn btn-info btn-block glow users-list-clear mb-0 mt-75">همه</button>
+                    </div>
+                    <div class="col-4 col-sm-4 col-lg-4 d-flex align-items-center">
+                        <button type="submit" class="btn btn-primary btn-block glow users-list-clear mb-0 mt-75">جستجو</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="card">
+        <div class="table-responsive">
+            <div class="dataTables_wrapper no-footer">
+                <table class="table mb-0 table-striped table-hover no-footer">
+                    <thead class="thead-dark">
+                        <tr role="row">
+                            <th>کد</th>
+                            <th>درصد تخفیف</th>
+                            <th>مقدار استفاده</th>
+                            <th>سقف مبلغ کسر شده</th>
+                            <th>کف میزان مبلغ سفارش</th>
+                            <th>تاریخ شروع</th>
+                            <th>تاریخ پایان</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var Discount in Model.Entities)
+                        {
+                            <tr>
+                                <td>@Discount.Code</td>
+                                <td>@Discount.Percent</td>
+                                <td>@Discount.UsableCount</td>
+                                <td>@Discount.MaximumPrice</td>
+                                <td>@Discount.MinimumPrice</td>
+                                <td>@Discount.StartDate?.ToShamsi()</td>
+                                <td>@Discount.FinishDate?.ToShamsi()</td>
+
+                                <td>
+                                    <a title="ویرایش" href="/Admin/Discounts/Edit/@Discount.Id"><i class="bx bxs-edit-alt text-warning"></i></a>
+                                    <a title="جزییات" href="/Admin/Discounts/Detail/@Discount.Id"><i class="bx bx-detail text-secondary"></i></a>
+                                </td>
+                            </tr>
+                        }
+                        @if (Model.Entities.Any() == false)
+                        {
+                            <tr>
+                                <td colspan="8" class="text-center">موردی برای نمایش وجود ندارد</td>
+                            </tr>
+                        }
+                        <tr>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <nav aria-label="Page navigation">
+                    <ul class="pagination pagination-borderless justify-content-center mt-2">
+                        @if (Model.CurrentPage > 1)
+                        {
+                            <li class="page-item previous">
+                                <a onclick="changePage(@(Model.CurrentPage-1))" class="page-link" href="#">
+                                    <i class="bx bx-chevron-right"></i>
+                                </a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="page-item previous disabled">
+                                <a class="page-link" href="#">
+                                    <i class="bx bx-chevron-right"></i>
+                                </a>
+                            </li>
+                        }
+                        @for (int i = Model.StartPage; i < Model.EndPage; i++)
+                        {
+                            <li class="@(i==Model.CurrentPage?"page-item active":"page-item")" onclick="changePage(@(i))">
+                                <a class="page-link">@i</a>
+                            </li>
+                        }
+                        @if (Model.CurrentPage < Model.EndPage)
+                        {
+                            <li class="page-item next">
+                                <a onclick="changePage(@(Model.CurrentPage+1))" class="page-link" href="#">
+                                    <i class="bx bx-chevron-left"></i>
+                                </a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="page-item next disabled">
+                                <a class="page-link" href="#">
+                                    <i class="bx bx-chevron-left"></i>
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        function changePage(Page) {
+            var url = new URL(window.location.href);
+            var SerachParams = url.searchParams;
+            //Change PageId
+            SerachParams.set('CurrentPage', Page);
+            url.search = SerachParams.toString();
+
+            //new Url String
+            var newUrlString = url.toString();
+            window.location.replace(newUrlString);
+        }
+
+        $("#SetFindAll").click(function (event) {
+            $("#FindAll").val("true");
+        });
+
+        $("#empty").click(function (event) {
+            $("#PageSize").val('10');
+
+            $("#Code").val(null);
+        });
+    </script>
+}

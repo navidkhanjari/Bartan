@@ -1,0 +1,52 @@
+﻿@model List<CoreLayer.ViewModels.Account.Orders.OrderDetailsListForShowViewModel>
+@using CoreLayer.Utilities;
+@{
+	ViewData["Title"] = "جزئیات سفارش";
+	ViewData["selected"] = "Orders";
+	int index = 1;
+}
+@section Header {
+	@await Component.InvokeAsync("Header", new { showBreadcrumb = true, pageName = "پنل کاربری" })
+}
+
+@section Footer {
+	@await Component.InvokeAsync("Footer")
+}
+<div class="bg-white shadow rounded p-4">
+	@if (Model != null && Model.Count > 0)
+	{
+		<div class="table-responsive bg-white shadow rounded">
+
+			<table class="table mb-0 table-center table-nowrap">
+				<thead class="bg-light">
+					<tr>
+						<th scope="col" class="border-bottom">ردیف</th>
+						<th scope="col" class="border-bottom">محصول</th>
+						<th scope="col" class="border-bottom">تعداد</th>
+						<th scope="col" class="border-bottom">قیمت</th>
+						<th scope="col" class="border-bottom">مجموع</th>
+					</tr>
+				</thead>
+				<tbody>
+					@foreach (var OrderDetail in Model)
+					{
+						<tr>
+							<th scope="row">@index</th>
+							<td>@OrderDetail.ItemName</td>
+							<td>@OrderDetail.ItemCount</td>
+							<td>@OrderDetail.ItemPrice.ToString("#,0") تومان</td>
+							<td>@OrderDetail.SumPrice.ToString("#,0") تومان</td>
+						</tr>
+
+						index++;
+					}
+				</tbody>
+			</table>
+
+		</div>
+	}
+	else
+	{
+		<div class="alert alert-light text-center" role="alert">موردی برای نمایش وجود ندارد!</div>
+	}
+</div>

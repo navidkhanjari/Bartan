@@ -1,0 +1,29 @@
+﻿@using CoreLayer.Utilities
+@using DataLayer.Entities.Sliders
+@model List<Slider>
+<div class="slider-block style-one bg-linear xl:h-[860px] lg:h-[800px] md:h-[580px] sm:h-[500px] h-[350px] max-[420px]:h-[320px] w-full">
+    <div class="slider-main h-full w-full">
+        <div class="swiper swiper-slider h-full relative">
+            <div class="swiper-wrapper">
+                @foreach (var item in Model)
+                {
+                    <div class="swiper-slide">
+                        <div class="slider-item h-full w-full relative">
+                            <div class="container w-full h-full flex justify-between items-center relative">
+                                <div class="text-content basis-1/2">
+                                    <div class="text-sub-display">@item.Text</div>
+                                    <div class="text-display md:mt-5 mt-2">@item.SubTitle</div>
+                                    <a href="@item.Link" class="button-main md:mt-8 mt-3">فروشگاه</a>
+                                </div>
+                                <div class="bottom-0">
+                                    <img src="@FilePath.SliderImagePath@item.ImageName" alt="@item.ImageAlt" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </div>
+</div>

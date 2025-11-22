@@ -1,0 +1,114 @@
+﻿@model CoreLayer.ViewModels.Product.ProductSub.EditProductSubViewModel
+@{
+    ViewData["Title"] = "ویرایش محصول";
+    ViewData["selected"] = "Products_Add";
+}
+
+<section>
+    <div class="card">
+        <div class="card-content">
+            <div class="card-body">
+                <ul class="nav nav-tabs mb-2" role="tablist">
+                    <li class="nav-item current">
+                        <a class="nav-link d-flex align-items-center active">
+                            <i class="bx bxs-t-shirt mr-25"></i><span class="d-none d-sm-block">محصول</span>
+                        </a>
+                    </li>
+                </ul>
+                <div class="tab-content">
+                    <div class="tab-pane active">
+                        <form method="post">
+                            <input type="hidden" asp-for="Id" />
+                            <input type="hidden" asp-for="ProductId"/>
+
+                            <div class="row">
+                                <div class="col-12 col-sm-6 col-lg-6">
+                                    <div class="form-group">
+                                        <div class="controls">
+                                            <label asp-for="ColorName"></label>
+                                            <input asp-for="ColorName" type="text" class="form-control text-left">
+                                            <div class="help-block">
+                                                <span asp-validation-for="ColorName" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-6 col-lg-6">
+                                    <div class="form-group">
+                                        <div class="controls">
+                                            <label asp-for="ColorCode"></label>
+                                            <input asp-for="ColorCode" type="text" class="form-control text-right">
+                                            <div class="help-block">
+                                                <span asp-validation-for="ColorCode" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-6 col-lg-6">
+                                    <div class="form-group">
+                                        <div class="controls">
+                                            <label asp-for="Count"></label>
+                                            <input asp-for="Count" type="text" class="form-control text-right">
+                                            <div class="help-block">
+                                                <span asp-validation-for="Count" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-6 col-lg-6">
+                                    <div class="form-group">
+                                        <div class="controls">
+                                            <label asp-for="NumericSize"></label>
+                                            <input asp-for="NumericSize" type="text" class="form-control text-right">
+                                            <div class="help-block">
+                                                <span asp-validation-for="NumericSize" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-6 col-lg-6">
+                                    <div class="form-group">
+                                        <div class="controls">
+                                            <label asp-for="Size"></label>
+                                            <fieldset class="form-group">
+                                                <select asp-for="Size" class="form-control">
+                                                    <option value="FreeSize">Free Size</option>
+                                                    <option value="OverSize">Over Size</option>
+                                                    <option value="S">Small</option>
+                                                    <option value="M">Medium</option>
+                                                    <option value="L">Large</option>
+                                                    <option value="XL">X Large</option>
+                                                    <option value="XXL">2X Large</option>
+                                                    <option value="XXXL">3X Large</option>
+                                                    <option value="XXXXL">4X Large</option>
+                                                </select>
+                                                <div class="help-block">
+                                                    <span asp-validation-for="Size" class="text-danger"></span>
+                                                </div>
+                                            </fieldset>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 d-flex flex-sm-row flex-column justify-content-end mt-1">
+                                    <button type="submit" class="btn btn-primary glow mb-1 mb-sm-0 mr-0 mr-sm-1">ذخیره</button>
+                                    <button onclick="history.back()" type="reset" class="btn btn-light">انصراف</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts
+    {
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+}

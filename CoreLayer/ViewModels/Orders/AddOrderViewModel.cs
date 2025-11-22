@@ -1,0 +1,32 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace CoreLayer.ViewModels.Orders
+{
+	public class AddOrderViewModel
+	{
+		#region (Fields)
+		[Display(Name = "نام کاربری")]
+		[MaxLength(50, ErrorMessage = "{0} نمی تواند بیشتر از {1} کاراکتر باشد!")]
+		[Required(ErrorMessage = "لطفا {0} را وارد نمایید!")]
+		public string UserName { get; set; }
+
+		[Display(Name = "پرداخت شده")]
+		[Required(ErrorMessage = "لطفا {0} را وارد نمایید!")]
+		public bool Finally { get; set; }
+
+		[Display(Name = "وضعیت")]
+		[Required(ErrorMessage = "لطفا {0} را وارد نمایید!")]
+		public DataLayer.Entities.Orders.OrderType Type { get; set; }
+
+		[Display(Name = "مجموع")]
+		[Required(ErrorMessage = "لطفا {0} را وارد نمایید!")]
+		public int Sum { get; set; }
+		#endregion
+	}
+
+	public enum AddOrderResult
+	{
+		Error,
+		Success,
+	}
+}

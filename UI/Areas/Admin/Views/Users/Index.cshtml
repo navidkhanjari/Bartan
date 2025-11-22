@@ -1,0 +1,249 @@
+﻿@model CoreLayer.ViewModels.Filter.UserFilterViewModel
+@using CoreLayer.Utilities
+@{
+	ViewData["Title"] = "لیست کاربران";
+	ViewData["selected"] = "Users_Index";
+	int counter = 1;
+
+}
+
+<a href="/Admin/Users/Add" class="btn btn-success mb-2"> افزودن کاربر جدید <i class="bx bxs-user-plus"></i></a>
+
+<section>
+	<div class="users-list-filter px-1">
+		<form method="get">
+			<input type="hidden" asp-for="FindAll" id="FindAll" value="false" />
+			<div class="row border rounded py-2 mb-2">
+				<div class="col-12 col-sm-6 col-lg-3">
+					<label>تعداد نمایش در هر صفحه</label>
+					<fieldset class="form-group">
+						<select asp-for="PageSize" class="form-control">
+							<option value="5">5</option>
+							<option value="10">10</option>
+							<option value="20">20</option>
+							<option value="50">50</option>
+							<option value="100">100</option>
+						</select>
+					</fieldset>
+				</div>
+
+				<div class="col-12 col-sm-6 col-lg-3">
+					<label>نقش</label>
+					<fieldset class="form-group">
+						<select asp-for="Type" class="form-control">
+							<option value="null">همه</option>
+							<option value="1">کاربر عادی</option>
+							<option value="0">ادمین</option>
+						</select>
+					</fieldset>
+				</div>
+
+				<div class="col-12 col-sm-6 col-lg-3">
+					<label>وضعیت</label>
+					<fieldset class="form-group">
+						<select asp-for="Active" class="form-control">
+							<option value="null">همه</option>
+							<option value="true">فعال</option>
+							<option value="false">غیرفعال</option>
+						</select>
+					</fieldset>
+				</div>
+
+				<div class="col-12 col-sm-6 col-lg-3">
+					<label>نام</label>
+					<input type="text" class="form-control text-left" asp-for="Name" />
+				</div>
+
+				<div class="col-12 col-sm-6 col-lg-3">
+					<label>نام خانوادگی</label>
+					<input type="text" class="form-control text-left" asp-for="Family" />
+				</div>
+
+				<div class="col-12 col-sm-6 col-lg-3">
+					<label>نام کاربری</label>
+					<input type="text" class="form-control text-right" asp-for="UserName" />
+				</div>
+				<div class="col-12 col-sm-6 col-lg-3">
+					<label>ایمیل</label>
+					<input type="text" class="form-control text-right" asp-for="Email" />
+				</div>
+				<div class="col-12 col-sm-6 col-lg-3">
+					<label>موبایل</label>
+					<input type="text" class="form-control text-right" asp-for="Mobile" />
+				</div>
+
+				<div class="col-12 col-sm-6 col-lg-3">
+					<label>تاریخ ثبت نام از</label>
+					<input asp-for="RegisterDateFrom" type="text" class="form-control text-right" data-jdp />
+				</div>
+
+				<div class="col-12 col-sm-6 col-lg-3">
+					<label>تاریخ ثبت نام تا</label>
+					<input asp-for="RegisterDateTo" type="text" class="form-control text-right" data-jdp />
+				</div>
+
+				<div class="col-12 col-sm-12 col-lg-6 d-flex align-items-center">
+					<div class="col-4 col-sm-4 col-lg-4 d-flex align-items-center">
+						<button id="empty" type="button" class="btn btn-warning btn-block glow users-list-clear mb-0 mt-75">خالی </button>
+					</div>
+					<div class="col-4 col-sm-4 col-lg-4 d-flex align-items-center">
+						<button type="submit" id="SetFindAll" class="btn btn-info btn-block glow users-list-clear mb-0 mt-75">همه</button>
+					</div>
+					<div class="col-4 col-sm-4 col-lg-4 d-flex align-items-center">
+						<button type="submit" class="btn btn-primary btn-block glow users-list-clear mb-0 mt-75">جستجو</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+
+	<div>
+		<div class="card">
+			<div class="card-content">
+				<div class="car-body">
+					<div class="table-responsive card card-body p-0">
+						<table class="table mb-0 table-striped table-hover no-footer">
+							<thead class="thead-dark">
+								<tr>
+									<th>ردیف</th>
+									<th width="10%">نام</th>
+									<th width="10%">نام خانوادگی</th>
+									<th width="13%">نام کاربری</th>
+									<th width="7%">موبایل</th>
+									<th width="14%">نوع کاربری</th>
+									<th width="12%">وضعیت</th>
+									<th width="16%">تاریخ عضویت</th>
+									<th width="18%">عملیات</th>
+								</tr>
+							</thead>
+							<tbody>
+								@foreach (var User in Model.Entities)
+								{
+									<tr>
+										<td>@counter</td>
+										<td>@User.Name</td>
+										<td>@User.Family</td>
+										<td>@User.UserName</td>
+										<td>@User.Mobile</td>
+
+										@if (User.Type == DataLayer.Entities.Users.UserType.Admin)
+										{
+											<td class="text-info">ادمین</td>
+										}
+										else if (User.Type == DataLayer.Entities.Users.UserType.Member)
+										{
+											<td>کاربر عادی</td>
+										}
+										@if (User.Active)
+										{
+											<td class="text-success">فعال</td>
+										}
+										else
+										{
+											<td class="text-danger">غیر غعال</td>
+										}
+										<td> @User.CreatedDate.ToShamsi()</td>
+
+										<td>
+											<a title="ویرایش" href="/Admin/Users/Edit/@User.Id"><i class="bx bxs-edit-alt text-warning"></i></a>
+											<a title="جزییات" href="/Admin/Users/Detail/@User.Id"><i class="bx bxs-user-detail text-secondary"></i></a>
+										</td>
+									</tr>
+									counter++;
+								}
+								@if (Model.Entities.Any() == false)
+								{
+									<tr>
+										<td colspan="9" class="text-center">موردی برای نمایش وجود ندارد</td>
+									</tr>
+								}
+							</tbody>
+						</table>
+
+						<nav aria-label="Page navigation">
+							<ul class="pagination pagination-borderless justify-content-center mt-2">
+								@if (Model.CurrentPage > 1)
+								{
+									<li class="page-item previous">
+										<a onclick="changePage(@(Model.CurrentPage-1))" class="page-link" href="#">
+											<i class="bx bx-chevron-right"></i>
+										</a>
+									</li>
+								}
+								else
+								{
+									<li class="page-item previous disabled">
+										<a class="page-link" href="#">
+											<i class="bx bx-chevron-right"></i>
+										</a>
+									</li>
+								}
+								@for (int i = Model.StartPage; i < Model.EndPage; i++)
+								{
+									<li class="@(i==Model.CurrentPage?"page-item active":"page-item")" onclick="changePage(@(i))">
+										<a class="page-link">@i</a>
+									</li>
+								}
+								@if (Model.CurrentPage < Model.EndPage)
+								{
+									<li class="page-item next">
+										<a onclick="changePage(@(Model.CurrentPage+1))" class="page-link" href="#">
+											<i class="bx bx-chevron-left"></i>
+										</a>
+									</li>
+								}
+								else
+								{
+									<li class="page-item next disabled">
+										<a class="page-link" href="#">
+											<i class="bx bx-chevron-left"></i>
+										</a>
+									</li>
+								}
+							</ul>
+						</nav>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</section>
+
+@section Scripts {
+
+	<script>
+		function changePage(Page) {
+			var url = new URL(window.location.href);
+			var SerachParams = url.searchParams;
+			//Change PageId
+			SerachParams.set('CurrentPage', Page);
+			url.search = SerachParams.toString();
+
+			//new Url String
+			var newUrlString = url.toString();
+			window.location.replace(newUrlString);
+		}
+
+		$("#SetFindAll").click(function (event) {
+			$("#FindAll").val("true");
+		});
+
+		$("#empty").click(function (event) {
+			$("#PageSize").val(10);
+			$("#Type").val('null');
+			$("#Active").val('null');
+
+			$("#Name").val(null);
+			$("#Family").val(null);
+			$("#UserName").val(null);
+			$("#Email").val(null);
+			$("#Mobile").val(null);
+			$("#RegisterDateFrom").val(null);
+			$("#RegisterDateTo").val(null);
+		});
+
+		jalaliDatepicker.startWatch();
+
+	</script>
+}

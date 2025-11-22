@@ -1,0 +1,85 @@
+﻿@model CoreLayer.ViewModels.Orders.OrdersPdfViewModel
+@using CoreLayer.Utilities
+
+@{
+	Layout = null;
+	string URL = $"{"https://" + Context.Request.Host.ToString()}";
+}
+
+<link rel="shortcut icon" href="@URL/site/logo/nak-icon.jpg">
+<link href="@URL/site/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+<link href="@URL/site/css/materialdesignicons.min.css" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" href="@URL/site/unicons.iconscout.com/release/v3.0.6/css/line.css">
+<link href="@URL/site/css/tobii.min.css" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" href="@URL/site/css/tiny-slider.css" />
+<link href="@URL/site/css/animate.css" rel="stylesheet" />
+<link href="@URL/site/css/animations-delay.css" rel="stylesheet" />
+<link href="@URL/site/css/style.min.css" rel="stylesheet" type="text/css" id="theme-opt" />
+<link href="@URL/site/css/colors/default.css" rel="stylesheet" id="color-opt">
+
+<div class="container">
+	<div class="row mt-5 pt-4 pt-sm-0 justify-content-center">
+		<div class="col-lg-10">
+			<div class="card shadow rounded border-0">
+				<div class="card-body">
+					<div class="invoice-top pb-4 border-bottom">
+						<div class="row">
+							<div class="col-md-8">
+								<div class="logo-invoice mb-2">ناک استور <span class="text-primary"></span></div>
+								<a href="@URL" class="text-primary h6"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link fea icon-sm text-muted me-2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>nakstore.ir </a>
+							</div>
+						</div>
+					</div>
+
+					<div class="invoice-middle py-4">
+						<h5>جزئیات صورتحساب :</h5>
+						<div class="row mb-0">
+							<div class="col-md-12 order-2 order-md-1">
+								<dl class="row">
+									<dt class="col-md-3 col-5 fw-normal">نام :</dt>
+									<dd class="col-md-9 col-7 text-muted">@Model.Name @Model.Family</dd>
+
+									<dt class="col-md-3 col-5 fw-normal">شماره همراه. :</dt>
+									<dd class="col-md-9 col-7 text-muted">@Model.Mobile</dd>
+								</dl>
+							</div>
+						</div>
+					</div>
+
+					<div class="invoice-table pb-4">
+						<div class="table-responsive bg-white shadow rounded">
+							<table class="table mb-0 table-center invoice-tb">
+								<thead class="bg-light">
+									<tr>
+										<th scope="col" class="border-bottom text-start">نام محصول </th>
+										<th scope="col" class="border-bottom text-start">تعداد </th>
+										<th scope="col" class="border-bottom">قیمت</th>
+										<th scope="col" class="border-bottom">مجموع </th>
+									</tr>
+								</thead>
+								<tbody>
+									@foreach (var OrderDetails in Model.OrderDetails)
+									{
+										<tr>
+											<td class="text-start">@OrderDetails.ItemName</td>
+											<td class="text-start">@OrderDetails.ItemCount</td>
+											<td>@OrderDetails.ItemPrice.ToString("#,0") تومان</td>
+											<td>@OrderDetails.ItemSumPrice.ToString("#,0") تومان</td>
+										</tr>
+									}
+								</tbody>
+							</table>
+						</div>
+						<div class="col-4" style="margin-right:850px;margin-left:0px">
+							<ul class="list-unstyled h6 fw-normal mt-4 mb-0 ms-md-5 ms-lg-4">
+								<li class="text-muted d-flex justify-content-between">مجموع :<span>@Model.OrderSum.ToString("#,0") تومان</span></li>
+								<li class="text-muted d-flex justify-content-between">تخفیف :<span> @Model.OffPrice.ToString("#,0") تومان</span></li>
+								<li class="d-flex justify-content-between">مجموع کل :<span>@((Model.OrderSum - Model.OffPrice).ToString("#,0")) تومان</span></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

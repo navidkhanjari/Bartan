@@ -1,0 +1,91 @@
+﻿@model DataLayer.Entities.Orders.OrderDetail
+@using CoreLayer.Utilities
+@using CoreLayer.Utilities.Security
+@{
+	ViewData["Title"] = "جزئیات اقلام سفارش";
+	ViewData["selected"] = "Orders_Index";
+}
+
+<form method="post" id="Delete" action="/Admin/OrderDetails/Delete/@Model.Id"></form>
+
+<section class="users-view">
+	<div class="row">
+		<div class="col-12 px-0 d-flex justify-content-end align-items-center px-1 mb-2">
+			<a onclick="DeleteConfirm(this)" class="btn btn-sm btn-light-danger text-white mr-25">حذف فیزیکی <i class="bx bxs-trash-alt"></i></a>
+		</div>
+	</div>
+	<div class="card">
+		<div class="card-content">
+			<div class="card-body">
+				<div class="row">
+					<div class="col-12 col-md-12">
+						<table class="table table-borderless line-height-1">
+							<tbody>
+								<tr>
+									<td>نام محصول:</td>
+									<td>@Model.ItemName</td>
+								</tr>
+
+								<tr>
+									<td>کد محصول:</td>
+									<td>@Model.ItemCode</td>
+								</tr>
+
+								<tr>
+									<td>رنگ محصول:</td>
+									<td>@Model.ItemColorName</td>
+								</tr>
+
+								<tr>
+									<td>تعداد محصول:</td>
+									<td>@Model.ItemCount</td>
+								</tr>
+
+								<tr>
+									<td>قیمت محصول:</td>
+									<td>@Model.ItemPrice.ToString("#,0")</td>
+								</tr>
+
+								<tr>
+									<td>جزئیات:</td>
+									<td>@Model.ItemDetail.Replace(",", " ")</td>
+								</tr>
+
+								<tr>
+									<td>تاریخ ثبت:</td>
+									<td>@Model.CreatedDate.ToShamsi()</td>
+								</tr>
+							</tbody>
+						</table>
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</section>
+
+@section Scripts {
+	<script>
+		function DeleteConfirm(event) {
+			Swal.fire({
+				title: 'آیااطمینان دارید؟',
+				text: 'درصورت حذف امکان بازگشت این آیتم وجود ندارد',
+				icon: "info",
+				showCancelButton: true,
+				cancelButtonText: 'خیر',
+				canceButtonClass: 'btn btn-danger',
+				showConfirButton: true,
+				confirmButtonText: 'بله',
+				confirmButtonClass: 'btn btn-success'
+			}).then((result) => {
+				if (result.value) {
+					$("#Delete").submit();
+				}
+			});
+
+			return false;
+		}
+	</script>
+}

@@ -1,0 +1,37 @@
+﻿@model CoreLayer.ViewModels.Account.Address.AddressPdfViewModel
+@{
+	Layout = null;
+	string URL = $"{"https://" + Context.Request.Host.ToString()}";
+}
+<link rel="stylesheet" type="text/css" href="@URL/Admin/assets/css/bootstrap.min.css">
+<link rel="stylesheet" type="text/css" href="@URL/Admin/assets/css/bootstrap-extended.css">
+<link rel="stylesheet" type="text/css" href="@URL/Admin/assets/css/colors.css">
+<link rel="stylesheet" type="text/css" href="@URL/Admin/assets/css/components.css">
+<link rel="stylesheet" type="text/css" href="@URL/Admin/assets/css/themes/dark-layout.css">
+<link rel="stylesheet" type="text/css" href="@URL/Admin/assets/css/themes/semi-dark-layout.css">
+
+<body class="card invoiceinvoice-print-area">
+	<div class="container">
+		<div class="card-content">
+			<div class="card-body pb-0 mx-25">
+				<div class="row invoice-info">
+					<div class="col-12 mt-1">
+						<h6 class="invoice-to">مشخصات گیرنده</h6>
+						<div class="mb-75">
+							<span>@Model.Name</span>
+						</div>
+						<div class="mb-75">
+							<span>@Model.Address</span>
+						</div>
+						<div class="mb-75">
+							<span class="ltr-text">@Model.PostalCode</span>
+						</div>
+						<div class="mb-75">
+							<span class="ltr-text">@Model.Mobile</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>

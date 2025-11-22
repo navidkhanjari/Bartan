@@ -1,0 +1,240 @@
+﻿@model List<CoreLayer.ViewModels.Account.Address.UserAddressesForShowViewModel>
+@{
+    ViewData["Title"] = "آدرس ها";
+    ViewData["selected"] = "Addresses";
+}
+@section Header {
+    @await Component.InvokeAsync("Header", new { showBreadcrumb = true, pageName = "پنل کاربری" })
+}
+
+@section Footer {
+    @await Component.InvokeAsync("Footer")
+}
+<div class="filter-item tab_address text-content w-full p-7 border border-line rounded-xl active">
+
+    <div class="tab_btn flex items-center justify-between w-full pb-1.5 border-b border-line">
+        <strong class="heading6">آدرس ها</strong>
+    </div>
+
+    <div class="form_address active">
+        @if (Model != null && Model.Count > 0)
+        {
+
+            <div class="flex flex-col space-y-2 rounded-lg bg-gray-100 p-4 my-2">
+                <div class="flex justify-between  items-center gap-x-1">
+                    <div class="flex gap-x-2">
+                        <span>مشخصات گیرنده :</span>
+
+                        @if (Model[0].Name == null || string.IsNullOrEmpty(Model[0].Name))
+                        {
+                            <span class="text-red-600 text-sm">نام شما وارد نشده است</span>
+                        }
+                        else
+                        {
+                            <span>@Model[0].Name</span>
+                        }
+
+                        @if (Model[0].Family == null || string.IsNullOrEmpty(Model[0].Family))
+                        {
+                            <span class="text-red-600 text-sm">نام خانوادگی شما وارد نشده است</span>
+                        }
+                        else
+                        {
+                            <span>@Model[0].Family</span>
+                        }
+                    </div>
+
+                    <a asp-controller="Account" asp-action="Information" class="underline decoration-sky-500/30 text-sm  px-4 py-2 ">
+                        ویرایش مشخصات
+                    </a>
+
+                </div>
+
+                <div>
+                    <span>آدرس :</span>
+                    <span> @Model[0].Shire @Model[0].City @Model[0].Detail</span>
+                </div>
+
+
+                <div>
+                    <span>کدپستی :</span>
+                    <span> @Model[0].PostalCode</span>
+                </div>
+
+                <div>
+                    <span>شماره موبایل :</span>
+                    <span> @Model[0].Mobile</span>
+                </div>
+
+                <div class="!mt-4">
+                    <button data-modal-target="myModalEdit" class="open-modal-btn bg-black text-sm text-white px-4 py-2 rounded">
+                        ویرایش آدرس
+                    </button>
+                </div>
+
+            </div>
+
+        }
+        else
+        {
+            <div class="flex items-center justify-between rounded-lg bg-gray-100 p-4 my-2">
+                <div class="text-sm">
+                    آدرسی تا کنون ثبت نشده است!
+                </div>
+
+                <button data-modal-target="myModal" class="open-modal-btn bg-black text-sm text-white px-4 py-2 rounded">
+                    افزودن آدرس
+                </button>
+            </div>
+        }
+
+    </div>
+
+</div>
+
+<div id="myModal"
+     class="modal hidden fixed inset-0 z-[110] flex items-center justify-center bg-black/50 backdrop-blur-sm">
+
+    <div class="bg-white rounded-2xl w-full max-w-lg mx-4 shadow-lg overflow-hidden"
+         onclick="event.stopPropagation()">
+
+        <!-- Header -->
+        <div class="flex items-center justify-between border-b px-6 py-3">
+            <h5 class="text-lg font-semibold">ثبت آدرس</h5>
+            <button data-modal-close
+                    class="text-gray-500 hover:text-gray-700 text-xl leading-none">
+                ✕
+            </button>
+        </div>
+
+        <!-- Body -->
+        <div class="p-6">
+            <form asp-controller="Account" asp-action="AddAddress" method="post" id="address-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">استان</label>
+                    <input type="text" id="shire" name="Shire"
+                           class="w-full border border-gray-200 rounded-lg p-2 focus:ring-2 focus:ring-black/40 focus:border-black/40"
+                           placeholder="استان" />
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">شهر</label>
+                    <input type="text" id="city" name="City"
+                           class="w-full border border-gray-200 rounded-lg p-2 focus:ring-2 focus:ring-black/40 focus:border-black/40"
+                           placeholder="شهر" />
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">آدرس</label>
+                    <textarea id="detail" name="Detail" rows="3"
+                              class="w-full border border-gray-200 rounded-lg p-2 focus:ring-2 focus:ring-black/40 focus:border-black/40"
+                              placeholder="آدرس"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">کد پستی</label>
+                    <input type="text" id="postalcode" name="PostalCode" maxlength="10"
+                           class="w-full border border-gray-200 rounded-lg p-2 focus:ring-2 focus:ring-black/40 focus:border-black/40"
+                           placeholder="کد پستی 10 رقمی" />
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">شماره موبایل</label>
+                    <input type="text" id="mobile" name="Mobile" maxlength="11"
+                           class="w-full border border-gray-200 rounded-lg p-2 focus:ring-2 focus:ring-black/40 focus:border-black/40"
+                           placeholder="0912xxxxxxx" />
+                </div>
+            </form>
+        </div>
+
+        <!-- Footer -->
+        <div class="flex justify-end gap-2 border-t px-6 py-3 bg-gray-50">
+            <button data-modal-close
+                    class="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300 transition">
+                بستن
+            </button>
+            <button id="submit-btn" type="submit" form="address-form"
+                    class="px-4 py-2 bg-black text-white rounded hover:bg-gray-800 transition">
+                ذخیره
+            </button>
+        </div>
+    </div>
+</div>
+
+@if (Model != null && Model.Count > 0)
+{
+    <div id="myModalEdit"
+         class="modal hidden fixed inset-0 z-[110] flex items-center justify-center bg-black/50 backdrop-blur-sm">
+
+        <div class="bg-white rounded-2xl w-full max-w-lg mx-4 shadow-lg overflow-hidden"
+             onclick="event.stopPropagation()">
+
+            <!-- Header -->
+            <div class="flex items-center justify-between border-b px-6 py-3">
+                <h5 class="text-lg font-semibold">ویرایش آدرس</h5>
+                <button data-modal-close
+                        class="text-gray-500 hover:text-gray-700 text-xl leading-none">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="p-6">
+                <form asp-controller="Account" asp-action="EditAddress" method="post" id="address-form-edit" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">استان</label>
+                        <input type="text" id="shire" name="Shire" value="@Model[0].Shire"
+                               class="w-full border border-gray-200 rounded-lg p-2 focus:ring-2 focus:ring-black/40 focus:border-black/40"
+                               placeholder="استان" />
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">شهر</label>
+                        <input type="text" id="city" name="City" value="@Model[0].City"
+                               class="w-full border border-gray-200 rounded-lg p-2 focus:ring-2 focus:ring-black/40 focus:border-black/40"
+                               placeholder="شهر" />
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">آدرس</label>
+                        <textarea id="detail" name="Detail" rows="3" 
+                                  class="w-full border border-gray-200 rounded-lg p-2 focus:ring-2 focus:ring-black/40 focus:border-black/40"
+                                  placeholder="آدرس">@Model[0].Detail</textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">کد پستی</label>
+                        <input type="text" id="postalcode" name="PostalCode" maxlength="10" value="@Model[0].PostalCode"
+                               class="w-full border border-gray-200 rounded-lg p-2 focus:ring-2 focus:ring-black/40 focus:border-black/40"
+                               placeholder="کد پستی 10 رقمی" />
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">شماره موبایل</label>
+                        <input type="text" id="mobile" name="Mobile" maxlength="11" value="@Model[0].Mobile"
+                               class="w-full border border-gray-200 rounded-lg p-2 focus:ring-2 focus:ring-black/40 focus:border-black/40"
+                               placeholder="0912xxxxxxx" />
+                    </div>
+                </form>
+            </div>
+
+            <!-- Footer -->
+            <div class="flex justify-end gap-2 border-t px-6 py-3 bg-gray-50">
+                <button data-modal-close
+                        class="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300 transition">
+                    بستن
+                </button>
+                <button id="submit-btn-edit" type="submit" form="address-form-edit"
+                        class="px-4 py-2 bg-black text-white rounded hover:bg-gray-800 transition">
+                    ذخیره
+                </button>
+            </div>
+        </div>
+    </div>
+
+}
+@section Scripts {
+    <script>
+
+    </script>
+}

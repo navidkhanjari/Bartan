@@ -1,0 +1,238 @@
+﻿@using CoreLayer.Services.Product
+@using CoreLayer.Utilities
+@using CoreLayer.ViewModels.Product
+@using System.Net
+@model DetailProductForShow
+@inject IProductService _productService;
+
+@{
+    ViewData["Title"] = Model.Title;
+
+    var domainUrl = $"{Context.Request.Scheme}://{Context.Request.Host}";
+    var pageUrl = $"{domainUrl}{Context.Request.Path}{Context.Request.QueryString}";
+    var title = Model.MetaTitle;
+    var description = Html.Raw(WebUtility.HtmlDecode(@Model.MetaDescription));
+}
+@section MetaTags {
+    <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:standard" />
+    <meta name="description" content="@description" />
+
+    <meta name="twitter:description" content="@description" />
+    <meta property="og:description" content="@description" />
+    <meta property="og:url" content="@pageUrl" />
+    <meta property="og:updated_time" content="@DateTime.Now" />
+
+    <meta name="keywords" content="@Model.MetaKeyWords" />
+    <meta property="og:type" content="product" />
+    <meta property="og:image" content="@domainUrl/images/posts/origin/@Model.ImageName" />
+    <meta property="og:image:secure_url" content="@domainUrl/images/posts/origin/@Model.ImageName" />
+    <meta property="og:image:alt" content="@Model.Title" />
+    <meta property="og:image:type" content="image/webp" />
+    <meta name="twitter:description" content="@Model.MetaDescription" />
+    <meta name="twitter:image" content="@domainUrl/images/posts/origin/@Model.ImageName" />
+    <link rel=“canonical” href=“@pageUrl” />
+}
+
+
+@section Footer {
+    @await Component.InvokeAsync("Footer")
+}
+
+@section Header {
+    @await Component.InvokeAsync("Header", new { showBreadcrumb = false, pageName = $"{Model.Title}" })
+}
+
+
+<div class="product-detail external">
+    <div class="featured-product countdown-timer underwear md:py-20 py-14">
+        <div class="container flex justify-between gap-y-6 flex-wrap">
+            <div class="list-img md:w-1/2 md:pr-[45px] w-full flex-shrink-0">
+                <div class="sticky">
+                    <div class="swiper ml-6 mySwiper2 rounded-2xl overflow-hidden">
+                        <div class="swiper-wrapper">
+                            @{
+                                var imageGalleries = _productService.GetImageGalleriesSync(Model.Id);
+                            }
+
+                            @if (imageGalleries.Any())
+                            {
+                                @foreach (var gallery in imageGalleries.Take(4))
+                                {
+                                    <div class="swiper-slide popup-link swiper-slide-active">
+                                        <img src="@FilePath.ProductImageGalleryPath@gallery.ImageName" alt="img" class="w-full aspect-[3/4] object-cover">
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+
+                    <div class="swiper mySwiper">
+                        <div class="swiper-wrapper">
+                            @if (imageGalleries.Any())
+                            {
+                                @foreach (var gallery in imageGalleries.Take(4))
+                                {
+                                    <div class="swiper-slide">
+                                        <img src="@FilePath.ProductImageGalleryPath@gallery.ImageName" alt="img" class="w-full aspect-[3/4] object-cover">
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="product-infor md:w-1/2 w-full lg:pl-[15px] md:pl-2">
+                <div class="">
+                    <div class="flex justify-between">
+                        <div>
+                            <div class="product-category caption2 text-gray-300 font-semibold uppercase">fashion</div>
+                            <div class="product-name heading4 mt-1">@Model.Title</div>
+                        </div>
+                        <div class="add-wishlist-btn w-10 h-10 flex-shrink-0 flex items-center justify-center border border-line cursor-pointer rounded-lg duration-300 hover:bg-black hover:text-white">
+                            <i class="ph ph-heart text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1 mt-3">
+                        <div class="rate flex">
+                            <i class="ph-fill ph-star text-sm text-yellow-400"></i>
+                            <i class="ph-fill ph-star text-sm text-yellow-400"></i>
+                            <i class="ph-fill ph-star text-sm text-yellow-400"></i>
+                            <i class="ph-fill ph-star text-sm text-yellow-400"></i>
+                            <i class="ph-fill ph-star text-sm text-yellow-400"></i>
+                        </div>
+
+                    </div>
+                    <div class="flex flex-col gap-3 flex-wrap mt-5 pb-6 border-b border-line">
+                        <div class="product-price-block flex  gap-2 flex-wrap mt-1 duration-300 relative z-[1]">
+                            @if (Model.Off)
+                            {
+                                <div class="product-price text-title">@Model.OffPrice.ToString("N0") تومان</div>
+                            }
+                            else
+                            {
+                                <div class="product-price text-title">@Model.Price.ToString("N0") تومان</div>
+                            }
+
+                            @if (Model.Off)
+                            {
+                                var discountPercent = 0;
+                                if (Model.Price > 0)
+                                {
+                                    discountPercent = (int)Math.Round(
+                                    ((decimal)(Model.Price - Model.OffPrice) / Model.Price) * 100m,
+                                    0,
+                                    MidpointRounding.AwayFromZero
+                                    );
+                                }
+
+                                <div class="product-origin-price caption1 text-secondary2">
+                                    <del>@Model.Price.ToString("N0") تومان</del>
+                                </div>
+
+                                <div class="price-tag caption1 font-medium px-3 py-0.5 inline-block rounded-full">
+                                    @discountPercent% تخفیف
+                                </div>
+                            }
+                        </div>
+
+                        <div class="product-description text-gray-500 mt-3">
+                            @Html.Raw(Model.ShortDescription)
+                        </div>
+                    </div>
+                    <div class="list-action mt-6">
+                        <div class="choose-color mt-5">
+                            <div class="text-title">رنگبندی: <span class="text-title color"></span></div>
+                            <div class="list-color flex items-center gap-2 flex-wrap mt-3">
+                                <!-- color-item -->
+                            </div>
+                        </div>
+                        <div class="choose-size mt-5">
+                            <div class="heading flex items-center justify-between">
+                                <div class="text-title">سایز: <span class="text-title size"></span></div>
+                                <div class="caption1 size-guide text-red underline">راهنمای سایز</div>
+                            </div>
+                            <div class="list-size flex items-center gap-2 flex-wrap mt-3">
+                                <!-- size-item -->
+                            </div>
+                        </div>
+                        <div class="text-title mt-5">تعداد:</div>
+                        <div class="choose-quantity flex items-center max-xl:flex-wrap lg:justify-between gap-5 mt-3">
+                            <div class="quantity-block md:p-3 max-md:py-1.5 max-md:px-3 flex items-center justify-between rounded-lg border border-line sm:w-[140px] w-[120px] flex-shrink-0">
+                                <i class="ph-bold ph-minus cursor-pointer body1"></i>
+                                <div class="quantity body1 font-semibold">۱</div>
+                                <i class="ph-bold ph-plus cursor-pointer body1"></i>
+                            </div>
+                            <div class="add-cart-btn button-main whitespace-nowrap w-full text-center bg-white text-black border border-black">افزودن به سبد</div>
+                        </div>
+                        <div class="button-block mt-5">
+                            <a href="checkout.html" class="button-main w-full text-center">الان بخرش</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="desc-tab">
+        <div class="container">
+            <div class="flex items-center justify-center w-full">
+                <div class="menu-tab flex items-center md:gap-[60px] gap-8">
+                    <div class="tab-item heading5 has-line-before text-secondary2 hover:text-black duration-300 active">توضیحات</div>
+                    @* <div class="tab-item heading5 has-line-before text-secondary2 hover:text-black duration-300">مشخصات</div>       *@
+                </div>
+            </div>
+            <div class="desc-block mt-8">
+                <div class="desc-item description" data-item="توضیحات">
+                    <div class="grid gap-8 gap-y-5">
+                        <div class="left">
+                            <div class="heading6">توضیحات</div>
+                            <div class="text-secondary mt-2">
+                                @Html.Raw(Model.Description)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @*      <div class="desc-item specifications flex items-center justify-center" data-item="مشخصات">
+                <div class="lg:w-1/2 sm:w-3/4 w-full">
+                <div class="item bg-surface flex items-center gap-8 py-3 px-10">
+                <div class="text-title sm:w-1/4 w-1/3">امتیاز دهی</div>
+                <div class="flex items-center gap-1">
+                <div class="rate flex">
+                <i class="ph-fill ph-star text-xs text-yellow"></i>
+                <i class="ph-fill ph-star text-xs text-yellow"></i>
+                <i class="ph-fill ph-star text-xs text-yellow"></i>
+                <i class="ph-fill ph-star text-xs text-yellow"></i>
+                <i class="ph-fill ph-star text-xs text-yellow"></i>
+                </div>
+                <p>(۱۲۳۴)</p>
+                </div>
+                </div>
+                <div class="item flex items-center gap-8 py-3 px-10">
+                <div class="text-title sm:w-1/4 w-1/3">بافت</div>
+                <p>۱۰۰٪ پلیستر</p>
+                </div>
+                <div class="item bg-surface flex items-center gap-8 py-3 px-10">
+                <div class="text-title sm:w-1/4 w-1/3">الیاف</div>
+                <p>۱۰۰٪ پلی ارتان</p>
+                </div>
+                <div class="item flex items-center gap-8 py-3 px-10">
+                <div class="text-title sm:w-1/4 w-1/3">اندازه</div>
+                <p>S, M, L, XL</p>
+                </div>
+                <div class="item bg-surface flex items-center gap-8 py-3 px-10">
+                <div class="text-title sm:w-1/4 w-1/3">رنگبندی</div>
+                <p>خاکستری, قرمز, آبی, سیاه</p>
+                </div>
+                </div>
+                </div> *@
+            </div>
+        </div>
+    </div>
+</div>
+
+@await Component.InvokeAsync("RelatedProducts", new { productId = Model.Id, subCategoryId = Model.SubCategoryId })
+
+@section Scripts {
+    <script src="~/site/assets/js/product-detail.js"></script>
+}

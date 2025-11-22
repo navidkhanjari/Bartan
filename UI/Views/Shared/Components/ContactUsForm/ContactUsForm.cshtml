@@ -1,0 +1,35 @@
+﻿@{
+	var url = @Context.Request.Path;
+}
+
+<form asp-controller="Home" asp-action="LeadBoxRequest" class="md:mt-6 mt-4 form-leadbox" method="post">
+	<input name="PageUrl" value="@url" type="hidden" />
+	<input name="LeadBoxType" value="ConatctUs" type="hidden" />
+	@Html.AntiForgeryToken()
+
+
+	<div class="grid sm:grid-cols-2 grid-cols-1 gap-4 gap-y-5">
+		<div class="name">
+			<input class="border-line border border-gray-200  px-4 py-3 w-full rounded-lg" name="FullName" placeholder="نام و نام خانوادگی...">
+		</div>
+
+		<span class="FullName-error my-2 text-red-500 hidden">
+			لطفا نام و نام خانوادگی را وارد نمایید!
+		</span>
+
+		<div class="phone">
+			<input class="border-line border border-gray-200 px-4 pt-3 pb-3 w-full rounded-lg" type="number" name="PhoneNumber" placeholder="شماره تماس..." maxlength="11">
+		</div>
+
+		<span class="PhoneNumber-error my-2 text-red-500 hidden">
+			لطفا شماره تماس را وارد نمایید!
+		</span>
+
+		<div class="message sm:col-span-2">
+			<textarea class="border-line border border-gray-200 px-4 pt-3 pb-3 w-full rounded-lg" rows="3" placeholder="پیام شما" required=""></textarea>
+		</div>
+	</div>
+	<div class="block-button md:mt-6 mt-4">
+		<button class="button-main">ارسال پیام</button>
+	</div>
+</form>

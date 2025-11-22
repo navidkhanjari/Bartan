@@ -1,0 +1,42 @@
+﻿@model DataLayer.Entities.Product.ImageGallery
+@using CoreLayer.Utilities
+@{
+    ViewData["Title"] = "گالری تصاویر";
+    ViewData["selected"] = "Products_Index";
+    int Id = ViewBag.Id;
+}
+
+<div class="col-md-12 col-12">
+    <div class="card">
+        <div class="card-content">
+            <div class="card-body">
+                <form method="post" class="form form-horizontal">
+                    <input type="hidden" asp-for="Id" />
+                    <input type="hidden" asp-for="ProductId" />
+                    <div class="form-body">
+                        <div class="row">
+                            <div class="card">
+                                <div class="media mb-2">
+                                    <a class="mr-1" href="#">
+                                        <img src="@FilePath.ProductImageGalleryPath@Model.ImageName" class="users-avatar-shadow rounded-circle" height="64" width="64">
+                                    </a>
+                                    <div class="media-body mt-n50">
+                                        <h4 class="media-heading text-danger">
+                                            <span class="users-view-name">آیا از حذف آیتم اطمینان دارید؟ </span>
+                                        </h4>
+                                        <span>درصورت حذف امکان بازگشت وجود ندارد.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 d-flex justify-content-end">
+                                <button type="submit" class="btn btn-danger mr-1 mb-1">بله</button>
+                                <button onclick="history.back()" type="button" class="btn btn-light-secondary mr-1 mb-1">خیر</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

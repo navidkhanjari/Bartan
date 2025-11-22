@@ -1,0 +1,39 @@
+﻿@model CoreLayer.ViewModels.Product.AddProductImageGalleryViewModel
+@{
+    ViewData["Title"] = "افزودن تصویر جدید";
+    ViewData["selected"] = "Products_Index";
+}
+
+<section>
+    <div class="card">
+        <div class="card-header">
+            <h4 class="card-title">آپلود لیست تصاویر</h4>
+        </div>
+        <div class="card-content">
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    <div class="row">
+                        <div class="col-12 col-md-12 mb-1">
+                            <fieldset>
+                                <div class="input-group">
+                                    <div class="custom-file">
+                                        <input asp-for="Image" type="file" class="custom-file-input" multiple="multiple">
+                                        <label class="custom-file-label">انتخاب تصاویر محصول</label>
+                                    </div>
+                                </div>
+                            </fieldset>
+                            <div class="help-block">
+                                <span asp-validation-for="Image" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-12 d-flex flex-sm-row flex-column justify-content-end mt-1">
+                            <button type="submit" class="btn btn-primary glow mb-1 mb-sm-0 mr-0 mr-sm-1">ذخیره</button>
+                            <button onclick="history.back()" type="reset" class="btn btn-light">انصراف</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

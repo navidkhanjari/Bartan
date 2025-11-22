@@ -1,0 +1,35 @@
+﻿@using CoreLayer.Utilities
+@using DataLayer.Entities.Categories
+@model List<Category>
+
+@if (Model.Any())
+{
+    <div class="what-new-block filter-product-block md:pt-20 pt-10">
+        <div class="container">
+            <div class="heading flex flex-col items-center text-center">
+                <div class="heading3">دسته بندی فروشگاه</div>
+            </div>
+            <div class="swiper mainCategoryslider">
+                <!-- Additional required wrapper -->
+                <div class="swiper-wrapper">
+                    <!-- Slides -->
+                    @foreach (var item in Model)
+                    {
+                        <div class="swiper-slide">
+                            <a asp-controller="" asp-action="" asp-route-slug="@item.Slug" class="p-2 md:p-5 bg-sand-100/30 rounded-2xl text-center">
+                                <div class="relative mb-2 md:mb-5">
+                                    <img src="@FilePath.CategoryImagePath@item.ImageName" class="mx-auto xl:max-w-65 rounded-2xl" alt="p 1">
+                                </div>
+                                <h3 class="text-sm md:text-xl text-zinc-700 line-clamp-2">
+                                    @item.Name
+                                </h3>
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+

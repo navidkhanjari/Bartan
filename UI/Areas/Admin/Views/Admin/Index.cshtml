@@ -1,0 +1,72 @@
+﻿@inject CoreLayer.Services.Admin.IAdminService IAdminService
+@{
+	ViewData["Title"] = "داشبورد";
+	ViewData["selected"] = "Dashboard";
+
+	int TotalSaleToday = await IAdminService.GetTotalSaleTodayAsync();
+	int TotalSaleInTheMonth = await IAdminService.GetTotalSaleInTheMonthAsync();
+	int GetTotalOrdersTodayAsync = await IAdminService.GetTotalOrdersTodayAsync();
+}
+
+<section id="dashboard-analytics">
+	<div class="row">
+		<div class="col-md-12 col-sm-12">
+			@await Component.InvokeAsync("StatisticsWebsite")
+		</div>
+
+		<div class="col-xl-12 col-md-12 col-sm-12 dashboard-referral-impression">
+			<div class="row">
+				<div class="col-xl-6 col-6">
+					<div class="card">
+						<div class="card-content">
+							<div class="card-body text-center pb-0" style="position: relative;">
+								<h2 class="mt-n1 primary-font">فروش امروز</h2>
+								<span class="text-muted">@TotalSaleToday.ToString("#,0") تومان</span>
+								<div id="success-line-chart" style="min-height: 115px;">
+									<div id="apexchartsbfbpt8vo" class="apexcharts-canvas apexchartsbfbpt8vo light" style="width: 480px; height: 100px;"><svg id="SvgjsSvg3242" width="480" height="100" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgjs="http://svgjs.com/svgjs" class="apexcharts-svg" xmlns:data="ApexChartsNS" transform="translate(0, 0)" style="background: transparent;"><g id="SvgjsG3244" class="apexcharts-inner apexcharts-graphical" transform="translate(12, 30)"><defs id="SvgjsDefs3243"><clipPath id="gridRectMaskbfbpt8vo"><rect id="SvgjsRect3248" width="405" height="53" x="-1.5" y="-1.5" rx="0" ry="0" fill="#ffffff" opacity="1" stroke-width="0" stroke="none" stroke-dasharray="0"></rect></clipPath><clipPath id="gridRectMarkerMaskbfbpt8vo"><rect id="SvgjsRect3249" width="404" height="52" x="-1" y="-1" rx="0" ry="0" fill="#ffffff" opacity="1" stroke-width="0" stroke="none" stroke-dasharray="0"></rect></clipPath></defs><line id="SvgjsLine3247" x1="280.9" y1="0" x2="280.9" y2="50" stroke="#b6b6b6" stroke-dasharray="3" class="apexcharts-xcrosshairs" x="280.9" y="0" width="1" height="50" fill="#b1b9c4" filter="none" fill-opacity="0.9" stroke-width="1"></line><g id="SvgjsG3256" class="apexcharts-xaxis" transform="translate(0, 0)"><g id="SvgjsG3257" class="apexcharts-xaxis-texts-g" transform="translate(0, -4)"></g></g><g id="SvgjsG3259" class="apexcharts-grid"><line id="SvgjsLine3261" x1="0" y1="50" x2="402" y2="50" stroke="transparent" stroke-dasharray="0"></line><line id="SvgjsLine3260" x1="0" y1="1" x2="0" y2="50" stroke="transparent" stroke-dasharray="0"></line></g><g id="SvgjsG3251" class="apexcharts-line-series apexcharts-plot-series"><g id="SvgjsG3252" class="apexcharts-series" seriesName="سریx1" data:longestSeries="true" rel="1" data:realIndex="0"><path id="undefined-0" d="M 0 25C 14.069999999999997 25 26.13 50 40.199999999999996 50C 54.269999999999996 50 66.33 25 80.39999999999999 25C 94.47 25 106.53 30 120.6 30C 134.67 30 146.73 5 160.79999999999998 5C 174.86999999999998 5 186.93 50 201 50C 215.07 50 227.13 30 241.2 30C 255.26999999999998 30 267.33 37.5 281.4 37.5C 295.46999999999997 37.5 307.53 10 321.59999999999997 10C 335.66999999999996 10 347.72999999999996 30 361.79999999999995 30C 375.86999999999995 30 387.93 27.5 402 27.5" fill="none" fill-opacity="1" stroke="rgba(57,218,138,0.85)" stroke-opacity="1" stroke-linecap="butt" stroke-width="3" stroke-dasharray="0" class="apexcharts-line" index="0" clip-path="url(#gridRectMaskbfbpt8vo)" pathTo="M 0 25C 14.069999999999997 25 26.13 50 40.199999999999996 50C 54.269999999999996 50 66.33 25 80.39999999999999 25C 94.47 25 106.53 30 120.6 30C 134.67 30 146.73 5 160.79999999999998 5C 174.86999999999998 5 186.93 50 201 50C 215.07 50 227.13 30 241.2 30C 255.26999999999998 30 267.33 37.5 281.4 37.5C 295.46999999999997 37.5 307.53 10 321.59999999999997 10C 335.66999999999996 10 347.72999999999996 30 361.79999999999995 30C 375.86999999999995 30 387.93 27.5 402 27.5" pathFrom="M -1 50L -1 50L 40.199999999999996 50L 80.39999999999999 50L 120.6 50L 160.79999999999998 50L 201 50L 241.2 50L 281.4 50L 321.59999999999997 50L 361.79999999999995 50L 402 50"></path><g id="SvgjsG3253" class="apexcharts-series-markers-wrap"><g class="apexcharts-series-markers"><circle id="SvgjsCircle3267" r="0" cx="281.4" cy="37.5" class="apexcharts-marker wk5izuxl6 no-pointer-events" stroke="#ffffff" fill="#39da8a" fill-opacity="1" stroke-width="2" stroke-opacity="0.9" default-marker-size="0"></circle></g></g><g id="SvgjsG3254" class="apexcharts-datalabels"></g></g></g><line id="SvgjsLine3262" x1="0" y1="0" x2="402" y2="0" stroke="#b6b6b6" stroke-dasharray="0" stroke-width="1" class="apexcharts-ycrosshairs"></line><line id="SvgjsLine3263" x1="0" y1="0" x2="402" y2="0" stroke-dasharray="0" stroke-width="0" class="apexcharts-ycrosshairs-hidden"></line><g id="SvgjsG3264" class="apexcharts-yaxis-annotations"></g><g id="SvgjsG3265" class="apexcharts-xaxis-annotations"></g><g id="SvgjsG3266" class="apexcharts-point-annotations"></g></g><rect id="SvgjsRect3246" width="0" height="0" x="0" y="0" rx="0" ry="0" fill="#fefefe" opacity="1" stroke-width="0" stroke="none" stroke-dasharray="0"></rect><g id="SvgjsG3258" class="apexcharts-yaxis" rel="0" transform="translate(-21, 0)"></g></svg><div class="apexcharts-legend"></div><div class="apexcharts-tooltip light" style="left: 184.656px; top: 12.4062px;"><div class="apexcharts-tooltip-title" style="font-family: inherit; font-size: 12px;">8</div><div class="apexcharts-tooltip-series-group active" style="display: flex;"><span class="apexcharts-tooltip-marker" style="background-color: rgb(57, 218, 138);"></span><div class="apexcharts-tooltip-text" style="font-family: inherit; font-size: 12px;"><div class="apexcharts-tooltip-y-group"><span class="apexcharts-tooltip-text-label">سری 1: </span><span class="apexcharts-tooltip-text-value">25</span></div><div class="apexcharts-tooltip-z-group"><span class="apexcharts-tooltip-text-z-label"></span><span class="apexcharts-tooltip-text-z-value"></span></div></div></div></div><div class="apexcharts-xaxistooltip apexcharts-xaxistooltip-bottom light" style="left: 276.4px; top: 82px;"><div class="apexcharts-xaxistooltip-text" style="font-family: inherit; font-size: 12px; min-width: 11px;">8</div></div></div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-xl-6 col-6">
+					<div class="card">
+						<div class="card-content">
+							<div class="card-body text-center pb-0" style="position: relative;">
+								<h2 class="mt-n1 primary-font">فروش ماه</h2>
+								<span class="text-muted">@TotalSaleInTheMonth.ToString("#,0") تومان</span>
+								<div id="success-line-chart" style="min-height: 115px;">
+									<div id="apexchartsbfbpt8vo" class="apexcharts-canvas apexchartsbfbpt8vo light" style="width: 480px; height: 100px;"><svg id="SvgjsSvg3242" width="480" height="100" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgjs="http://svgjs.com/svgjs" class="apexcharts-svg" xmlns:data="ApexChartsNS" transform="translate(0, 0)" style="background: transparent;"><g id="SvgjsG3244" class="apexcharts-inner apexcharts-graphical" transform="translate(12, 30)"><defs id="SvgjsDefs3243"><clipPath id="gridRectMaskbfbpt8vo"><rect id="SvgjsRect3248" width="405" height="53" x="-1.5" y="-1.5" rx="0" ry="0" fill="#ffffff" opacity="1" stroke-width="0" stroke="none" stroke-dasharray="0"></rect></clipPath><clipPath id="gridRectMarkerMaskbfbpt8vo"><rect id="SvgjsRect3249" width="404" height="52" x="-1" y="-1" rx="0" ry="0" fill="#ffffff" opacity="1" stroke-width="0" stroke="none" stroke-dasharray="0"></rect></clipPath></defs><line id="SvgjsLine3247" x1="280.9" y1="0" x2="280.9" y2="50" stroke="#b6b6b6" stroke-dasharray="3" class="apexcharts-xcrosshairs" x="280.9" y="0" width="1" height="50" fill="#b1b9c4" filter="none" fill-opacity="0.9" stroke-width="1"></line><g id="SvgjsG3256" class="apexcharts-xaxis" transform="translate(0, 0)"><g id="SvgjsG3257" class="apexcharts-xaxis-texts-g" transform="translate(0, -4)"></g></g><g id="SvgjsG3259" class="apexcharts-grid"><line id="SvgjsLine3261" x1="0" y1="50" x2="402" y2="50" stroke="transparent" stroke-dasharray="0"></line><line id="SvgjsLine3260" x1="0" y1="1" x2="0" y2="50" stroke="transparent" stroke-dasharray="0"></line></g><g id="SvgjsG3251" class="apexcharts-line-series apexcharts-plot-series"><g id="SvgjsG3252" class="apexcharts-series" seriesName="سریx1" data:longestSeries="true" rel="1" data:realIndex="0"><path id="undefined-0" d="M 0 25C 14.069999999999997 25 26.13 50 40.199999999999996 50C 54.269999999999996 50 66.33 25 80.39999999999999 25C 94.47 25 106.53 30 120.6 30C 134.67 30 146.73 5 160.79999999999998 5C 174.86999999999998 5 186.93 50 201 50C 215.07 50 227.13 30 241.2 30C 255.26999999999998 30 267.33 37.5 281.4 37.5C 295.46999999999997 37.5 307.53 10 321.59999999999997 10C 335.66999999999996 10 347.72999999999996 30 361.79999999999995 30C 375.86999999999995 30 387.93 27.5 402 27.5" fill="none" fill-opacity="1" stroke="rgba(57,218,138,0.85)" stroke-opacity="1" stroke-linecap="butt" stroke-width="3" stroke-dasharray="0" class="apexcharts-line" index="0" clip-path="url(#gridRectMaskbfbpt8vo)" pathTo="M 0 25C 14.069999999999997 25 26.13 50 40.199999999999996 50C 54.269999999999996 50 66.33 25 80.39999999999999 25C 94.47 25 106.53 30 120.6 30C 134.67 30 146.73 5 160.79999999999998 5C 174.86999999999998 5 186.93 50 201 50C 215.07 50 227.13 30 241.2 30C 255.26999999999998 30 267.33 37.5 281.4 37.5C 295.46999999999997 37.5 307.53 10 321.59999999999997 10C 335.66999999999996 10 347.72999999999996 30 361.79999999999995 30C 375.86999999999995 30 387.93 27.5 402 27.5" pathFrom="M -1 50L -1 50L 40.199999999999996 50L 80.39999999999999 50L 120.6 50L 160.79999999999998 50L 201 50L 241.2 50L 281.4 50L 321.59999999999997 50L 361.79999999999995 50L 402 50"></path><g id="SvgjsG3253" class="apexcharts-series-markers-wrap"><g class="apexcharts-series-markers"><circle id="SvgjsCircle3267" r="0" cx="281.4" cy="37.5" class="apexcharts-marker wk5izuxl6 no-pointer-events" stroke="#ffffff" fill="#39da8a" fill-opacity="1" stroke-width="2" stroke-opacity="0.9" default-marker-size="0"></circle></g></g><g id="SvgjsG3254" class="apexcharts-datalabels"></g></g></g><line id="SvgjsLine3262" x1="0" y1="0" x2="402" y2="0" stroke="#b6b6b6" stroke-dasharray="0" stroke-width="1" class="apexcharts-ycrosshairs"></line><line id="SvgjsLine3263" x1="0" y1="0" x2="402" y2="0" stroke-dasharray="0" stroke-width="0" class="apexcharts-ycrosshairs-hidden"></line><g id="SvgjsG3264" class="apexcharts-yaxis-annotations"></g><g id="SvgjsG3265" class="apexcharts-xaxis-annotations"></g><g id="SvgjsG3266" class="apexcharts-point-annotations"></g></g><rect id="SvgjsRect3246" width="0" height="0" x="0" y="0" rx="0" ry="0" fill="#fefefe" opacity="1" stroke-width="0" stroke="none" stroke-dasharray="0"></rect><g id="SvgjsG3258" class="apexcharts-yaxis" rel="0" transform="translate(-21, 0)"></g></svg><div class="apexcharts-legend"></div><div class="apexcharts-tooltip light" style="left: 184.656px; top: 12.4062px;"><div class="apexcharts-tooltip-title" style="font-family: inherit; font-size: 12px;">8</div><div class="apexcharts-tooltip-series-group active" style="display: flex;"><span class="apexcharts-tooltip-marker" style="background-color: rgb(57, 218, 138);"></span><div class="apexcharts-tooltip-text" style="font-family: inherit; font-size: 12px;"><div class="apexcharts-tooltip-y-group"><span class="apexcharts-tooltip-text-label">سری 1: </span><span class="apexcharts-tooltip-text-value">25</span></div><div class="apexcharts-tooltip-z-group"><span class="apexcharts-tooltip-text-z-label"></span><span class="apexcharts-tooltip-text-z-value"></span></div></div></div></div><div class="apexcharts-xaxistooltip apexcharts-xaxistooltip-bottom light" style="left: 276.4px; top: 82px;"><div class="apexcharts-xaxistooltip-text" style="font-family: inherit; font-size: 12px; min-width: 11px;">8</div></div></div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="col-xl-12 col-md-6 col-12">
+			<div class="row">
+				<div class="col-12">
+					<div class="card">
+						<div class="card-body d-flex align-items-center justify-content-between" style="position: relative;">
+							<div class="d-flex align-items-center my-n50">
+								<div class="avatar bg-rgba-warning m-0 p-25 mr-75 mr-xl-2">
+									<div class="avatar-content">
+										<i class="bx bx-dollar text-warning font-medium-2"></i>
+									</div>
+								</div>
+								<div class="total-amount mt-n50">
+									<h5 class="mb-0 primary-font">سفارش های ثبت شده امروز</h5>
+									<small class="text-muted">@GetTotalOrdersTodayAsync عدد</small>
+									<a href="/Admin/Orders?Type=WaitConfirmed&Finally=true" target="_blank" class="text-info">مشاهده</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

@@ -1,0 +1,159 @@
+﻿@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model CoreLayer.ViewModels.Config.ConfigViewModel
+
+@{
+	ViewData["Title"] = "تنظیمات";
+	ViewData["selected"] = "Configs_Index";
+}
+
+<section>
+	<div class="card bg-transparent shadow-none border">
+		<div class="card-content">
+			<div class="card-body">
+				
+				<ul class="nav nav-pills">
+					<li class="nav-item">
+						<a class="nav-link active" id="home-tab" data-toggle="pill" href="#homepage" aria-expanded="true">تماس با ما</a>
+					</li>
+
+					<li class="nav-item">
+						<a class="nav-link" id="social-tab" data-toggle="pill" href="#social">اطلاعات ارتباطی</a>
+					</li>
+				</ul>
+
+				<div class="tab-content">
+					<div role="tabpanel" class="tab-pane active" id="homepage" aria-labelledby="home-tab" aria-expanded="true">
+						<form action="/Admin/Config/Submit" method="post" enctype="multipart/form-data">
+							<div class="row">
+								<div class="col-12 col-sm-6 col-lg-6">
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="ContactUsPageFormTitle">تیتر فرم تماس با ما</label>
+											<input asp-for="ContactUsPageFormTitle" type="text" class="form-control text-left">
+										</div>
+									</div>
+								</div>
+
+								<div class="col-12 col-sm-6 col-lg-6">
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="ContactUsPageFormSubTitle">سوتیتر فرم تماس با ما</label>
+											<input asp-for="ContactUsPageFormSubTitle" type="text" class="form-control text-left">
+										</div>
+									</div>
+								</div>
+
+								<div class="col-12 col-sm-12 col-lg-12">
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="MapLocation">لینک  iframe</label>
+											<input asp-for="MapLocation" type="text" class="form-control text-left">
+										</div>
+									</div>
+								</div>
+
+								<div class="col-12 col-sm-12 col-lg-12">
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="ContactUsMetaTitle">متا عنوان</label>
+											<input asp-for="ContactUsMetaTitle" type="text" class="form-control text-left">
+										</div>
+									</div>
+								</div>
+
+								<div class="col-12 col-sm-12 col-lg-12">
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="ContactUsMetaDescription">متا توضیحات</label>
+											<textarea class="form-control" asp-for="ContactUsMetaDescription" rows="4"></textarea>
+										</div>
+									</div>
+								</div>
+
+								<div class="form-group">
+									<div class="checkbox">
+										<input asp-for="ContactUsIndexPage" type="checkbox" class="checkbox-input">
+										<label asp-for="ContactUsIndexPage">ایندکس بشود؟</label>
+										<div class="help-block">
+											<span asp-validation-for="ContactUsIndexPage" class="text-danger"></span>
+										</div>
+									</div>
+								</div>
+
+								<div class="form-group">
+									<div class="checkbox">
+										<input asp-for="ContactUsFollow" type="checkbox" class="checkbox-input">
+										<label asp-for="ContactUsFollow">فالو بشود؟</label>
+										<div class="help-block">
+											<span asp-validation-for="ContactUsFollow" class="text-danger"></span>
+										</div>
+									</div>
+								</div>
+
+
+								<div class="col-12 d-flex flex-sm-row flex-column justify-content-end mt-1 mb-3">
+									<button type="submit" class="btn btn-primary glow mb-1 mb-sm-0 mr-0 mr-sm-1">ذخیره</button>
+								</div>
+							</div>
+						</form>
+					</div>
+
+					<div role="tabpanel" class="tab-pane" id="social" aria-labelledby="social-tab">
+						<form action="/Admin/Config/Submit" method="post" enctype="multipart/form-data">
+							<div class="row">
+								<div class="col-12 col-sm-6 col-lg-6">
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="PhoneNumber">شماره تماس</label>
+											<input asp-for="PhoneNumber" type="text" class="form-control text-left">
+										</div>
+									</div>
+								</div>
+
+								<div class="col-12 col-sm-6 col-lg-6">
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="TellPhone">تلفن</label>
+											<input asp-for="TellPhone" type="text" class="form-control text-left">
+										</div>
+									</div>
+								</div>
+
+								<div class="col-12 col-sm-12 col-lg-12">
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="Address">آدرس</label>
+											<textarea class="form-control" asp-for="Address" rows="4"></textarea>
+										</div>
+									</div>
+								</div>
+
+								<div class="col-12 col-sm-12 col-lg-12">
+									<div class="form-group">
+										<div class="controls">
+											<label asp-for="WorkDateTime">ساعت کاری</label>
+											<textarea class="form-control" asp-for="WorkDateTime" rows="4"></textarea>
+										</div>
+									</div>
+								</div>
+
+								<input asp-for="ContactUsIndexPage" value="@Model.ContactUsIndexPage" type="hidden" class="checkbox-input">
+								<input asp-for="ContactUsFollow" value="@Model.ContactUsFollow" type="hidden" class="checkbox-input">
+
+								<div class="col-12 d-flex flex-sm-row flex-column justify-content-end mt-1 mb-3">
+									<button type="submit" class="btn btn-primary glow mb-1 mb-sm-0 mr-0 mr-sm-1">ذخیره</button>
+								</div>
+							</div>
+						</form>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+@section Scripts {
+	<script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+	<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+}

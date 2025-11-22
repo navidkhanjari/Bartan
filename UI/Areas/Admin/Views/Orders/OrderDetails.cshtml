@@ -1,0 +1,56 @@
+﻿@model List<DataLayer.Entities.Orders.OrderDetail>
+@inject CoreLayer.Services.Account.IAccountService IAccountService;
+@using CoreLayer.Utilities
+@{
+	ViewData["Title"] = "لیست اقلام سفارش";
+	ViewData["selected"] = "Orders_Index";
+	int counter = 1;
+
+	int OrderId = ViewBag.OrderId;
+}
+
+<a href="/Admin/OrderDetails/Add/@OrderId" class="btn btn-success mb-2"> افزودن اقلام به سفارش شماره @OrderId <i class="bx bx-plus"></i></a>
+<sectio>
+	<div class="card">
+		<div class="table-responsive">
+			<div  class="dataTables_wrapper no-footer">
+				<table class="table mb-0 table-striped table-hover no-footer">
+					<thead class="thead-dark">
+						<tr role="row">
+							<th>ردیف</th>
+							<th>نام محصول</th>
+							<th>کد محصول</th>
+							<th>تعداد</th>
+							<th>قیمت</th>
+							<th>جزئیات</th>
+							<th>تاریخ ثبت</th>
+							<th>عملیات</th>
+						</tr>
+					</thead>
+					<tbody>
+						@if (Model.Any())
+						{
+							@foreach (var OrderDetail in Model)
+							{
+								<tr>
+									<td>@counter</td>
+									<td>@OrderDetail.ItemName</td>
+									<td>@OrderDetail.ItemCode</td>
+									<td>@OrderDetail.ItemCount</td>
+									<td>@OrderDetail.ItemPrice.ToString("#,0")</td>
+									<td>@OrderDetail.ItemDetail.Replace(",", " ")</td>
+									<td>@OrderDetail.CreatedDate.ToShamsi()</td>
+									<td>
+										<a title="ویرایش" href="/Admin/OrderDetails/Edit/@OrderDetail.Id"><i class="bx bxs-edit-alt text-warning"></i></a>
+										<a title="جزئیات" href="/Admin/OrderDetails/Detail/@OrderDetail.Id"><i class="bx bx-detail text-secondary"></i></a>
+									</td>
+								</tr>
+								counter++;
+							}
+						}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</section>

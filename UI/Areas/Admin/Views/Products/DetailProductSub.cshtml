@@ -1,0 +1,142 @@
+﻿@model DataLayer.Entities.Product.ProductSub
+@using CoreLayer.Utilities
+@{
+    ViewData["Title"] = "جزییات محصول";
+    ViewData["selected"] = "Products_Index";
+}
+
+<form method="post" id="Remove" action="/Admin/ProductSubs/Remove/@Model.Id"></form>
+<form method="post" id="Restore" action="/Admin/ProductSubs/Restore/@Model.Id"></form>
+<form method="post" id="Delete" action="/Admin/ProductSubs/Delete/@Model.Id"></form>
+
+<section class="users-view">
+    <div class="row">
+        <div class="col-12 col-sm-12 px-0 d-flex justify-content-end align-items-center px-1 mb-2">
+            @if (Model.Removed)
+            {
+                <a onclick="RestoreConfirm(this)" class="btn btn-sm btn-primary text-white mr-25">بازیابی <i class="bx bx-undo"></i></a>
+                <a onclick="DeleteConfirm(this)" class="btn btn-sm btn-light-danger text-white mr-25">حذف فیزیکی <i class="bx bxs-trash-alt"></i></a>
+            }
+            else
+            {
+                <a onclick="RemoveConfirm(this)" class="btn btn-sm btn-light-danger text-white  mr-25">حذف منطقی <i class="bx bx-trash-alt"></i></a>
+            }
+
+            <a href="/Admin/ProductSubs/Edit/@Model.Id" class="btn btn-sm btn-warning  mr-25">ویرایش <i class="bx bx-edit"></i></a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-content">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 col-md-6">
+                        <table class="table table-borderless line-height-2">
+                            <tbody>
+                                <tr>
+                                    <td>کد:</td>
+                                    <td>@Model.Code</td>
+                                </tr>
+
+                                <tr>
+                                    <td>تعداد:</td>
+                                    <td>@Model.Count</td>
+                                </tr>
+
+                                <tr>
+                                    <td>رنگ:</td>
+                                    <td>@Model.ColorName</td>
+                                </tr>
+
+                                <tr>
+                                    <td>کد رنگ:</td>
+                                    <td>@Model.ColorCode</td>
+                                </tr>
+
+                                <tr>
+                                    <td>سایز بندی:</td>
+                                    <td>@Model.NumericSize</td>
+                                </tr>
+
+                                <tr>
+                                    <td>سایز:</td>
+                                    <td>@Model.Size</td>
+                                </tr>
+
+                                <tr>
+                                    <td>تاریخ ایجاد:</td>
+                                    <td>@Model.CreatedDate.ToShamsi()</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts{
+    <script>
+        function DeleteConfirm(event) {
+            Swal.fire({
+                title: 'آیااطمینان دارید؟',
+                text: 'درصورت حذف امکان بازگشت این آیتم وجود ندارد',
+                icon: "info",
+                showCancelButton: true,
+                cancelButtonText: 'خیر',
+                canceButtonClass: 'btn btn-danger',
+                showConfirButton: true,
+                confirmButtonText: 'بله',
+                confirmButtonClass: 'btn btn-success'
+            }).then((result) => {
+                if (result.value) {
+                    $("#Delete").submit();
+                }
+            });
+
+            return false;
+        }
+
+        function RemoveConfirm(event) {
+            Swal.fire({
+                title: 'آیااطمینان دارید؟',
+                text: 'درصورت حذف این آیتم به سطل زباله انتقال میابد',
+                icon: "info",
+                showCancelButton: true,
+                cancelButtonText: 'خیر',
+                canceButtonClass: 'btn btn-danger',
+                showConfirButton: true,
+                confirmButtonText: 'بله',
+                confirmButtonClass: 'btn btn-success'
+            }).then((result) => {
+                if (result.value) {
+                    $("#Remove").submit();
+                }
+            });
+
+            return false;
+        }
+
+        function RestoreConfirm(event) {
+            Swal.fire({
+                title: 'آیااطمینان دارید؟',
+                text: 'بازیابی محصول',
+                icon: "info",
+                showCancelButton: true,
+                cancelButtonText: 'خیر',
+                canceButtonClass: 'btn btn-danger',
+                showConfirButton: true,
+                confirmButtonText: 'بله',
+                confirmButtonClass: 'btn btn-success'
+            }).then((result) => {
+                if (result.value) {
+                    $("#Restore").submit();
+                }
+            });
+
+            return false;
+        }
+
+    </script>
+}
